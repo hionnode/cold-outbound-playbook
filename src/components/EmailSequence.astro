@@ -1,0 +1,128 @@
+---
+interface EmailStep {
+  day: number;
+  title: string;
+  description: string;
+  wordCount: string;
+}
+
+interface Props {
+  steps: EmailStep[];
+}
+
+const { steps } = Astro.props;
+
+const colors = ['var(--blue)', 'var(--cyan)', 'var(--green)', 'var(--yellow)', 'var(--orange)'];
+---
+
+<div class="sequence">
+  {steps.map((step, i) => (
+    <div class="seq-step">
+      <div class="seq-timeline">
+        <div class="seq-day" style={`background: ${colors[i % colors.length]};`}>
+          Day {step.day}
+        </div>
+        {i < steps.length - 1 && (
+          <div class="seq-connector">
+            <span class="seq-gap">{steps[i + 1].day - step.day}d</span>
+          </div>
+        )}
+      </div>
+      <div class="seq-content">
+        <div class="seq-title">{step.title}</div>
+        <p class="seq-desc">{step.description}</p>
+        <span class="seq-words">{step.wordCount}</span>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .sequence {
+    margin: 1.5rem 0 2rem;
+    max-width: var(--content-width);
+  }
+
+  .seq-step {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .seq-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 3.5rem;
+  }
+
+  .seq-day {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--base3);
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .seq-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.3rem 0;
+    flex: 1;
+  }
+
+  .seq-connector::before {
+    content: '';
+    width: 1px;
+    flex: 1;
+    background: var(--base1);
+    min-height: 0.5rem;
+  }
+
+  .seq-gap {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    background: var(--bg-alt);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    margin: 0.2rem 0;
+  }
+
+  .seq-connector::after {
+    content: '';
+    width: 1px;
+    flex: 1;
+    background: var(--base1);
+    min-height: 0.5rem;
+  }
+
+  .seq-content {
+    padding-bottom: 1.25rem;
+    flex: 1;
+  }
+
+  .seq-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-heading);
+    margin-bottom: 0.2rem;
+  }
+
+  .seq-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+    max-width: 100%;
+  }
+
+  .seq-words {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    background: var(--bg-alt);
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+  }
+</style>
