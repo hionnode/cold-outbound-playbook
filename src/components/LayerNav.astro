@@ -1,0 +1,93 @@
+---
+import { layers } from '../data/layers';
+
+interface Props {
+  currentLayer: number;
+}
+
+const { currentLayer } = Astro.props;
+const prev = layers.find(l => l.number === currentLayer - 1);
+const next = layers.find(l => l.number === currentLayer + 1);
+---
+
+<nav class="layer-nav" aria-label="Layer navigation">
+  {prev ? (
+    <a href={`/${prev.slug}`} class="layer-nav-link prev">
+      <span class="nav-direction">&larr; Previous</span>
+      <span class="nav-label">Layer {prev.number}: {prev.title}</span>
+    </a>
+  ) : (
+    <a href="/" class="layer-nav-link prev">
+      <span class="nav-direction">&larr; Back</span>
+      <span class="nav-label">Overview</span>
+    </a>
+  )}
+  {next ? (
+    <a href={`/${next.slug}`} class="layer-nav-link next">
+      <span class="nav-direction">Next &rarr;</span>
+      <span class="nav-label">Layer {next.number}: {next.title}</span>
+    </a>
+  ) : (
+    <a href="/orchestration" class="layer-nav-link next">
+      <span class="nav-direction">Next &rarr;</span>
+      <span class="nav-label">Orchestration & Costs</span>
+    </a>
+  )}
+</nav>
+
+<style>
+  .layer-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--base2);
+    flex-wrap: wrap;
+  }
+
+  .layer-nav-link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--base2);
+    border-radius: 6px;
+    color: inherit;
+    border-bottom: 1px solid var(--base2);
+    transition: transform 0.15s ease;
+    min-width: 0;
+    max-width: 48%;
+  }
+
+  .layer-nav-link:hover {
+    transform: translateY(-1px);
+    border-bottom: 1px solid var(--base2);
+  }
+
+  .layer-nav-link.next {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .nav-direction {
+    font-size: 0.75rem;
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .nav-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 600px) {
+    .layer-nav-link {
+      max-width: 100%;
+      flex: 1;
+    }
+  }
+</style>

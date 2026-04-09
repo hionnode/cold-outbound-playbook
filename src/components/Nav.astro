@@ -1,0 +1,156 @@
+---
+import { navigation } from '../data/navigation';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+---
+
+<header class="nav">
+  <div class="nav-inner container">
+    <a href="/" class="nav-logo">
+      <span class="logo-bracket">[</span>cold outbound<span class="logo-bracket">]</span>
+    </a>
+
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span class="hamburger"></span>
+    </button>
+
+    <nav class="nav-menu" aria-label="Main navigation">
+      {navigation.map((item) => {
+        const href = item.slug ? `/${item.slug}` : '/';
+        const isActive = currentPath === href.replace(/\/$/, '');
+        return (
+          <a
+            href={href}
+            class:list={['nav-link', { active: isActive }]}
+          >
+            {item.title}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--base1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-heading);
+    border-bottom: none;
+    white-space: nowrap;
+  }
+
+  .logo-bracket {
+    color: var(--cyan);
+  }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--base1);
+    border-radius: 4px;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+  }
+
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--text);
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .hamburger::before { top: -6px; }
+  .hamburger::after { top: 6px; }
+
+  .nav-menu {
+    display: flex;
+    gap: 0.15rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    border-bottom: none;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover {
+    background: var(--bg);
+    color: var(--text-heading);
+    border-bottom: none;
+  }
+
+  .nav-link.active {
+    background: var(--bg);
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .nav-toggle {
+      display: block;
+    }
+
+    .nav-menu {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 0;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--base1);
+    }
+
+    .nav-menu.open {
+      display: flex;
+    }
+
+    .nav-link {
+      padding: 0.5rem 0.5rem;
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.querySelector('.nav-menu');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu?.classList.toggle('open');
+  });
+</script>
