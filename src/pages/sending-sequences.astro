@@ -1,0 +1,266 @@
+---
+import LayerLayout from '../layouts/LayerLayout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import Callout from '../components/Callout.astro';
+import FlowStep from '../components/FlowStep.astro';
+import Diagram from '../components/Diagram.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import EmailSequence from '../components/EmailSequence.astro';
+import FurtherReading from '../components/FurtherReading.astro';
+---
+
+<LayerLayout
+  layerNumber={4}
+  title="Sending Sequences & Follow-up"
+  subtitle="58% of replies come from the first email, but 42% come from follow-ups. A well-structured sequence turns a single touchpoint into a multi-angle conversation."
+>
+  <section class="section">
+    <h2>Emails in Sequence vs. Reply Rate</h2>
+    <p>
+      More emails does not always mean more replies. There is a clear plateau around email 3, and beyond 7 emails you start generating negative sentiment — unsubscribes, spam reports, and domain reputation damage.
+    </p>
+
+    <ComparisonTable
+      title="Diminishing Returns by Sequence Length"
+      columns={["Emails in Sequence", "Cumulative Reply Rate", "Lift vs. Single Email", "Notes"]}
+      rows={[
+        { "0": "1 email", "1": "~3% (baseline)", "2": "—", "3": "Baseline. Most replies come here if the first email is strong." },
+        { "0": "2 emails", "1": "~4.8%", "2": "+60%", "3": "Significant lift. The follow-up catches people who missed email 1." },
+        { "0": "3 emails", "1": "~5.8%", "2": "+93%", "3": "Plateau begins. Still meaningful incremental gain." },
+        { "0": "4-5 emails", "1": "~7-9%", "2": "~3x baseline", "3": "Diminishing per-email returns, but cumulative value is real." },
+        { "0": "6-7 emails", "1": "~8-10%", "2": "Marginal", "3": "Very small incremental gain per additional email." },
+        { "0": "8+ emails", "1": "Net negative", "2": "—", "3": "Spam complaints rise. Domain health deteriorates. Stop here." },
+      ]}
+    />
+
+    <Callout type="tip">
+      <p>The optimal sequence is <strong>4-5 emails</strong>. This captures ~90% of available replies while keeping complaint rates low. A 5-email sequence over 23 days is the industry standard for cold B2B outbound.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>The 5-Email Sequence</h2>
+    <p>
+      Each email serves a different purpose and approaches the prospect from a different angle. If they did not respond to the problem framing, try social proof. If they did not respond to social proof, try a resource. Vary the approach — do not just "bump" the same message.
+    </p>
+
+    <EmailSequence
+      steps={[
+        {
+          day: 0,
+          title: "Problem-first introduction",
+          description: "Lead with the trigger-based opener. State the problem you solve in their specific context. One clear question as the CTA. No pitch, no feature list, no company history.",
+          wordCount: "Under 70 words"
+        },
+        {
+          day: 3,
+          title: "Social proof",
+          description: "Reference a similar company you helped — same industry, same size, same problem. Include one specific result (metric, timeline, outcome). Ask if it resonates.",
+          wordCount: "40-60 words"
+        },
+        {
+          day: 7,
+          title: "New angle or resource",
+          description: "Share something genuinely useful — a relevant case study, benchmark data, a short teardown of their public infrastructure. Provide value without asking for anything.",
+          wordCount: "50-70 words"
+        },
+        {
+          day: 14,
+          title: "Direct short ask",
+          description: "Shortest email in the sequence. Cut everything except the ask. 'Worth a 15-minute call this week?' No re-introduction, no re-pitching, no context. Brevity signals confidence.",
+          wordCount: "20-30 words"
+        },
+        {
+          day: 23,
+          title: "Breakup / feedback request",
+          description: "Signal that this is the last email. Ask for a 'no' or feedback on why it was not relevant. This often produces the highest reply rate of any email in the sequence — people respond to closures.",
+          wordCount: "30-50 words"
+        }
+      ]}
+    />
+
+    <Callout type="info">
+      <p>The breakup email (Day 23) often converts at the highest rate in the sequence. Psychologically, the loss of the option to respond motivates action. Keep it short and genuinely ask for feedback — some of the best ICP insights come from "no" replies.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Email Construction Rules</h2>
+    <p>
+      Cold email is not marketing email. Every element — length, formatting, timing — should make the email feel like a one-to-one message from a real person.
+    </p>
+
+    <div class="rules-grid">
+      <Callout type="metric" title="Length: 50-80 words">
+        <p>Shorter emails get more replies. The ideal cold email is 50-80 words. Above 120 words, reply rates drop sharply. Every word must earn its place.</p>
+      </Callout>
+
+      <Callout type="metric" title="Format: Plain text always">
+        <p>No images, no HTML templates, no logos, no signatures with 5 links. Plain text with a simple sign-off. HTML emails trigger spam filters and scream "mass email."</p>
+      </Callout>
+
+      <Callout type="metric" title="Subject lines: 36-50 characters">
+        <p>Short, lowercase, no punctuation tricks. Should read like an internal email subject. Examples: "quick question about CI/CD", "re: infrastructure scaling", "devops bandwidth".</p>
+      </Callout>
+
+      <Callout type="metric" title="Timing: Tue/Wed/Thu 9:30-11:30 AM">
+        <p>Send in the prospect's local timezone. Tuesday through Thursday mornings produce the highest open and reply rates. Avoid Monday mornings and Friday afternoons.</p>
+      </Callout>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>A/B Testing Framework</h2>
+    <p>
+      Systematic testing is the only way to improve performance over time. Without it, you are guessing. Test one variable at a time with enough volume to reach statistical significance.
+    </p>
+
+    <h3>Test Priority (highest impact first)</h3>
+    <ol class="priority-list">
+      <li><strong>Subject lines</strong> — Determines whether the email is opened. Test 3-5 variants per campaign launch. Largest impact on overall funnel performance.</li>
+      <li><strong>Opening lines</strong> — The first sentence determines whether the email is read. Test personalized vs. problem-statement openers.</li>
+      <li><strong>CTAs</strong> — Question vs. statement. Specific time ask vs. open-ended. "15 minutes Thursday?" vs. "Worth a conversation?"</li>
+      <li><strong>Email length</strong> — Test 40-word vs. 80-word variants. Shorter usually wins, but not always.</li>
+    </ol>
+
+    <ComparisonTable
+      title="Testing Requirements"
+      columns={["Parameter", "Requirement"]}
+      rows={[
+        { "0": "Minimum contacts per variant", "1": "250 (minimum). 500+ preferred for reliable results." },
+        { "0": "Confidence threshold", "1": "95% statistical significance before declaring a winner." },
+        { "0": "Test duration", "1": "Run for at least 5-7 business days to account for reply lag." },
+        { "0": "Variables per test", "1": "One. Never test subject line and CTA simultaneously." },
+      ]}
+    />
+
+    <Callout type="tip">
+      <p><strong>Instantly A/Z testing</strong> (available on the $97/mo Growth plan) lets you test up to 26 variants simultaneously. Smartlead includes A/B testing on all plans. Use A/Z for initial discovery, then A/B for refinement.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Multi-Channel Amplification</h2>
+    <p>
+      Email alone works. Email combined with LinkedIn and phone produces dramatically better results. Multi-channel sequences generate <strong>287% higher engagement</strong> compared to email-only, and LinkedIn InMail averages a <strong>10.3% response rate</strong>.
+    </p>
+
+    <h3>Day-by-Day Multi-Channel Overlay</h3>
+
+    <ComparisonTable
+      title="Integrated Sequence Timeline"
+      columns={["Day", "Email", "LinkedIn", "Phone"]}
+      rows={[
+        { "0": "Day 0", "1": "Email 1: Problem-first intro", "2": "—", "3": "—" },
+        { "0": "Day 1", "1": "—", "2": "View profile", "3": "—" },
+        { "0": "Day 2", "1": "—", "2": "Connect request (no note)", "3": "—" },
+        { "0": "Day 3", "1": "Email 2: Social proof", "2": "—", "3": "—" },
+        { "0": "Day 5", "1": "—", "2": "Engage with their post (like/comment)", "3": "—" },
+        { "0": "Day 7", "1": "Email 3: New angle/resource", "2": "—", "3": "—" },
+        { "0": "Day 8", "1": "—", "2": "LinkedIn DM (if connected)", "3": "—" },
+        { "0": "Day 10", "1": "—", "2": "—", "3": "Call attempt 1" },
+        { "0": "Day 14", "1": "Email 4: Direct short ask", "2": "—", "3": "—" },
+        { "0": "Day 17", "1": "—", "2": "—", "3": "Call attempt 2" },
+        { "0": "Day 23", "1": "Email 5: Breakup", "2": "—", "3": "—" },
+      ]}
+    />
+
+    <Callout type="info">
+      <p><strong>Lemlist</strong> ($55/user/mo) natively supports email + LinkedIn sequences in a single workflow. For other platforms, use n8n to orchestrate LinkedIn actions via browser automation (Apify or PhantomBuster) alongside your email sequence.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <Diagram
+      src="/diagrams/multi-channel-sequence.svg"
+      alt="Multi-channel sequence diagram showing email, LinkedIn, and phone touchpoints over a 23-day timeline"
+      caption="Integrated multi-channel sequence — email forms the backbone, with LinkedIn and phone touchpoints layered for maximum engagement"
+    />
+  </section>
+
+  <FurtherReading items={[
+    {
+      title: "Email Sequence Timing & Cadence: Optimal Send Times",
+      url: "https://instantly.ai/blog/email-sequence-timing-cadence-optimal-send-times-and-intervals/",
+      source: "Instantly",
+      summary: "Data from Instantly's benchmark showing 58% of replies on step 1, the 3-7-7 cadence model, optimal 3-day intervals for 31% reply increase, and best send days and times."
+    },
+    {
+      title: "Email Sequence Copywriting: Subject Lines, Body, and CTAs",
+      url: "https://instantly.ai/blog/email-sequence-copywriting-a-framework-for-subject-lines-body-copy-and-ctas/",
+      source: "Instantly",
+      summary: "Structural copywriting framework for multi-step sequences. Covers how to vary subject lines, body angles, and CTA intensity so follow-ups add context rather than repeating."
+    },
+    {
+      title: "Cold Email A/B Testing to Boost Reply Rate",
+      url: "https://www.smartlead.ai/blog/cold-email-ab-testing",
+      source: "Smartlead",
+      summary: "Practical A/B testing framework covering what to test, minimum sample sizes (~200/variant), and the finding that personalized subject lines get 39.69% open rates — nearly double generic."
+    },
+    {
+      title: "Data Says: The Shorter, the Better for Cold Email",
+      url: "https://www.lavender.ai/blog/best-length-cold-email",
+      source: "Lavender",
+      summary: "Lavender's proprietary data: optimal cold emails are 25-50 words for initial outreach, but follow-ups with 4+ sentences get 15x more meetings. Includes the Context = Observation + Insight framework."
+    },
+    {
+      title: "How to Break Up With Prospects (And Why It Works)",
+      url: "https://www.streak.com/post/email-template-how-to-breakup-with-prospects-and-why",
+      source: "Streak",
+      summary: "Deep dive on why the final email in a sequence often generates the highest positive reply rate. Covers framing, urgency, and why closure drives action from prospects on the fence."
+    },
+    {
+      title: "Plain Text vs HTML in Cold Emails: The Data",
+      url: "https://www.warmforge.ai/blog/plain-text-vs-html-in-cold-emails",
+      source: "Warmforge",
+      summary: "HTML emails see click-through drop by 21-51%, while plain text generates 30-42% more clicks and up to 42% higher deliverability. Explains why image tags trigger commercial email filters."
+    },
+    {
+      title: "Multichannel Outreach: Building Sequences That Get Replies",
+      url: "https://instantly.ai/blog/multi-channel-outreach/",
+      source: "Instantly",
+      summary: "Tactical guide for sequencing email + LinkedIn + phone. Multi-channel campaigns increase response rates by 287%. Includes specific timing rules and the advice that LinkedIn messages should sound nothing like your emails."
+    }
+  ]} />
+</LayerLayout>
+
+<style>
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .section h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .section p {
+    max-width: var(--content-width);
+    margin-bottom: 1rem;
+  }
+
+  .rules-grid {
+    max-width: var(--content-width);
+  }
+
+  .priority-list {
+    max-width: var(--content-width);
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .priority-list li {
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .priority-list li strong {
+    color: var(--text-heading);
+  }
+</style>
