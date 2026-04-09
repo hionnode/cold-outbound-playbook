@@ -1,0 +1,67 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import LayerNav from '../components/LayerNav.astro';
+import { layers } from '../data/layers';
+
+interface Props {
+  layerNumber: number;
+  title: string;
+  subtitle: string;
+  description?: string;
+}
+
+const { layerNumber, title, subtitle, description } = Astro.props;
+const layer = layers.find(l => l.number === layerNumber);
+const accent = layer?.accent || 'var(--blue)';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="container">
+    <header class="layer-hero">
+      <div class="layer-badge" style={`background: ${accent}; color: var(--base3);`}>
+        Layer {layerNumber}
+      </div>
+      <h1 class="layer-title">{title}</h1>
+      <p class="layer-subtitle">{subtitle}</p>
+    </header>
+
+    <div class="layer-content">
+      <slot />
+    </div>
+
+    <LayerNav currentLayer={layerNumber} />
+  </div>
+</BaseLayout>
+
+<style>
+  .layer-hero {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--base2);
+  }
+
+  .layer-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .layer-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .layer-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: var(--content-width);
+  }
+
+  .layer-content {
+    max-width: 100%;
+  }
+</style>
