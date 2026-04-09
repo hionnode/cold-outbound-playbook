@@ -1,0 +1,56 @@
+---
+interface Props {
+  type?: 'tip' | 'warning' | 'metric' | 'info';
+  title?: string;
+}
+
+const { type = 'info', title } = Astro.props;
+
+const styles: Record<string, { border: string; bg: string; label: string }> = {
+  tip: { border: 'var(--green)', bg: 'color-mix(in srgb, var(--bg) 92%, var(--green) 8%)', label: 'Tip' },
+  warning: { border: 'var(--red)', bg: 'color-mix(in srgb, var(--bg) 92%, var(--red) 8%)', label: 'Warning' },
+  metric: { border: 'var(--blue)', bg: 'color-mix(in srgb, var(--bg) 92%, var(--blue) 8%)', label: 'Key Metric' },
+  info: { border: 'var(--cyan)', bg: 'color-mix(in srgb, var(--bg) 92%, var(--cyan) 8%)', label: 'Note' },
+};
+
+const s = styles[type];
+---
+
+<aside
+  class="callout"
+  style={`border-left-color: ${s.border}; background: ${s.bg};`}
+  role="note"
+>
+  <div class="callout-label" style={`color: ${s.border};`}>
+    {title || s.label}
+  </div>
+  <div class="callout-body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .callout {
+    border-left: 3px solid;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    border-radius: 0 6px 6px 0;
+    max-width: var(--content-width);
+  }
+
+  .callout-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.35rem;
+  }
+
+  .callout-body {
+    font-size: 0.9rem;
+  }
+
+  .callout-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

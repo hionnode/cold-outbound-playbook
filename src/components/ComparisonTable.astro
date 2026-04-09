@@ -1,0 +1,119 @@
+---
+interface Props {
+  title?: string;
+  columns: string[];
+  rows: Record<string, string>[];
+  highlightColumn?: string;
+  compact?: boolean;
+}
+
+const { title, columns, rows, highlightColumn, compact = false } = Astro.props;
+---
+
+{title && <h3 class="table-title">{title}</h3>}
+<div class="table-wrapper">
+  <table class:list={['comparison-table', { compact }]}>
+    <thead>
+      <tr>
+        {columns.map((col) => (
+          <th class:list={[{ highlight: col === highlightColumn }]}>{col}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          {columns.map((col) => {
+            const key = Object.keys(row).find(
+              k => k.toLowerCase().replace(/[^a-z0-9]/g, '') === col.toLowerCase().replace(/[^a-z0-9]/g, '')
+            ) || Object.keys(row)[columns.indexOf(col)];
+            const value = row[key] || '';
+            const isCheck = value === '✅' || value.toLowerCase() === 'yes';
+            const isCross = value === '❌' || value.toLowerCase() === 'no';
+            return (
+              <td class:list={[
+                { highlight: col === highlightColumn },
+                { check: isCheck },
+                { cross: isCross }
+              ]}>
+                {isCheck ? '✓' : isCross ? '✗' : value}
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-title {
+    margin-bottom: 0.75rem;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    border-radius: 6px;
+    border: 1px solid var(--base2);
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 500px;
+  }
+
+  .compact {
+    font-size: 0.8rem;
+  }
+
+  thead {
+    background: var(--base02);
+    color: var(--base2);
+  }
+
+  th {
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.55rem 0.85rem;
+    border-top: 1px solid var(--base2);
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--bg-alt);
+  }
+
+  tbody tr:hover {
+    background: color-mix(in srgb, var(--bg-alt) 70%, var(--cyan) 8%);
+  }
+
+  .highlight {
+    font-weight: 700;
+    color: var(--text-heading);
+  }
+
+  thead .highlight {
+    color: var(--base3);
+    border-left: 2px solid var(--blue);
+  }
+
+  .check {
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .cross {
+    color: var(--red);
+    font-weight: 700;
+  }
+</style>

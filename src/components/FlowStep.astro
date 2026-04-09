@@ -1,0 +1,87 @@
+---
+interface Props {
+  number: number;
+  title: string;
+  description?: string;
+  color?: string;
+  isLast?: boolean;
+}
+
+const { number, title, description, color = 'var(--cyan)', isLast = false } = Astro.props;
+---
+
+<div class="flow-step">
+  <div class="flow-indicator">
+    <div class="flow-dot" style={`background: ${color}; box-shadow: 0 0 0 3px color-mix(in srgb, ${color} 20%, transparent);`}>
+      {number}
+    </div>
+    {!isLast && <div class="flow-line" style={`background: ${color}; opacity: 0.3;`}></div>}
+  </div>
+  <div class="flow-body">
+    <div class="flow-title">{title}</div>
+    {description && <div class="flow-desc">{description}</div>}
+    <div class="flow-slot">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .flow-step {
+    display: flex;
+    gap: 1rem;
+    min-height: 3.5rem;
+  }
+
+  .flow-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .flow-dot {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--base3);
+    flex-shrink: 0;
+  }
+
+  .flow-line {
+    width: 2px;
+    flex: 1;
+    min-height: 1.5rem;
+  }
+
+  .flow-body {
+    padding-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .flow-title {
+    font-weight: 700;
+    color: var(--text-heading);
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .flow-desc {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .flow-slot {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .flow-slot:empty {
+    display: none;
+  }
+</style>

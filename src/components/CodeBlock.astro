@@ -1,0 +1,52 @@
+---
+interface Props {
+  title?: string;
+  lang?: string;
+}
+
+const { title, lang } = Astro.props;
+---
+
+{title && <div class="code-title">{title}</div>}
+<div class="code-wrapper">
+  <pre><code class={lang ? `language-${lang}` : ''}><slot /></code></pre>
+</div>
+
+<style>
+  .code-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--base1);
+    background: var(--base03);
+    padding: 0.4rem 1.25rem;
+    border-radius: 6px 6px 0 0;
+    letter-spacing: 0.03em;
+  }
+
+  .code-wrapper {
+    margin-bottom: 1.5rem;
+  }
+
+  .code-title + .code-wrapper pre {
+    border-radius: 0 0 6px 6px;
+    margin-top: 0;
+  }
+
+  pre {
+    background: var(--base02);
+    color: var(--base1);
+    padding: 1.25rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  code {
+    background: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+</style>

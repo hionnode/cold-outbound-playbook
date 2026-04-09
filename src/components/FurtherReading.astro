@@ -1,0 +1,100 @@
+---
+interface ReadingItem {
+  title: string;
+  url: string;
+  source: string;
+  summary: string;
+}
+
+interface Props {
+  items: ReadingItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<aside class="further-reading">
+  <h3 class="fr-heading">Further Reading</h3>
+  <ul class="fr-list">
+    {items.map((item) => (
+      <li class="fr-item">
+        <a href={item.url} target="_blank" rel="noopener noreferrer" class="fr-link">
+          {item.title}
+          <span class="fr-source">{item.source}</span>
+        </a>
+        <p class="fr-summary">{item.summary}</p>
+      </li>
+    ))}
+  </ul>
+</aside>
+
+<style>
+  .further-reading {
+    margin: 2.5rem 0;
+    padding: 1.5rem;
+    background: var(--bg-alt);
+    border: 1px solid var(--base2);
+    border-radius: 6px;
+    max-width: var(--content-width);
+  }
+
+  .fr-heading {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--base2);
+  }
+
+  .fr-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .fr-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--base2) 50%, transparent);
+    margin-bottom: 0;
+  }
+
+  .fr-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .fr-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--link);
+    border-bottom: none;
+    flex-wrap: wrap;
+  }
+
+  .fr-link:hover {
+    border-bottom: none;
+    text-decoration: underline;
+  }
+
+  .fr-source {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .fr-summary {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 0.3rem 0 0 0;
+    line-height: 1.5;
+  }
+</style>
