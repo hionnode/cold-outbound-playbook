@@ -1,0 +1,261 @@
+---
+import LayerLayout from '../layouts/LayerLayout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import Callout from '../components/Callout.astro';
+import FlowStep from '../components/FlowStep.astro';
+import Diagram from '../components/Diagram.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import FurtherReading from '../components/FurtherReading.astro';
+---
+
+<LayerLayout
+  layerNumber={2}
+  title="Email Infrastructure & Deliverability"
+  subtitle="Email infrastructure is the foundation of every cold outbound system. If your emails land in spam, nothing else matters — not your copy, not your offer, not your targeting."
+>
+  <section class="section">
+    <h2>Why Infrastructure Matters Now</h2>
+    <p>
+      SPF, DKIM, and DMARC are no longer optional. As of February 2024, Gmail and Yahoo enforce authentication on all bulk senders. Google will block messages from domains that fail these checks, and any domain that exceeds a <strong>0.1% spam complaint rate</strong> risks permanent deliverability damage.
+    </p>
+    <p>
+      Cold outbound lives on the edge of these thresholds. One misconfigured domain, one aggressive warmup ramp, one batch of bad data — and your entire sending infrastructure can be burned. The goal is simple: land in the primary inbox, every time, at scale.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Domain & Inbox Configuration</h2>
+    <p>
+      Never send cold email from your primary domain. Purchase dedicated sending domains — <strong>10 to 15 .com domains</strong> that are variations or abbreviations of your brand. Set up <strong>2-3 inboxes per domain</strong> and cap each inbox at <strong>30-50 emails per day</strong>. This distributes risk and keeps per-inbox volume well below spam thresholds.
+    </p>
+
+    <ComparisonTable
+      title="Sending Volume by Setup Size"
+      columns={["Setup", "Domains", "Inboxes", "Emails/Day/Inbox", "Daily Volume", "Monthly Volume"]}
+      rows={[
+        { "0": "Starter", "1": "5", "2": "10", "3": "30", "4": "300", "5": "~6,000" },
+        { "0": "Standard", "1": "10", "2": "25", "3": "40", "4": "1,000", "5": "~20,000" },
+        { "0": "Scale", "1": "15", "2": "40", "3": "50", "4": "2,000", "5": "~40,000" },
+      ]}
+    />
+
+    <Callout type="tip" title="Domain purchasing tip">
+      <p>Buy .com domains only. Avoid .io, .co, and novelty TLDs — they carry higher spam association. Age your domains for at least 2 weeks before enabling warmup.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Email Provider Split</h2>
+    <p>
+      Split your inboxes across multiple providers to avoid single-point-of-failure. If Google suspends one workspace, your Microsoft inboxes keep sending. Most operators run a 60/40 or 50/50 split.
+    </p>
+
+    <ComparisonTable
+      title="Email Providers"
+      columns={["Provider", "Cost", "Reputation", "Best For"]}
+      rows={[
+        { "0": "Google Workspace", "1": "$7/user/mo", "2": "Highest", "3": "Primary sending — best deliverability to Gmail recipients" },
+        { "0": "Microsoft 365", "1": "$6/user/mo", "2": "High", "3": "Secondary sending — strong with enterprise/Outlook recipients" },
+        { "0": "Mailforge", "1": "$3/mailbox/mo", "2": "Moderate", "3": "Budget scaling — bulk domain creation and inbox provisioning" },
+      ]}
+    />
+
+    <Callout type="info">
+      <p>Google Workspace delivers best to Gmail inboxes (60%+ of business email). Microsoft 365 delivers best to Outlook/corporate inboxes. Using both covers the widest range of recipients.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Warmup Schedule</h2>
+    <p>
+      New inboxes have zero reputation. Warmup tools send and receive emails between a pool of inboxes, generating opens, replies, and positive engagement signals. This builds sender reputation gradually before you introduce cold sends.
+    </p>
+
+    <ComparisonTable
+      title="28-Day Warmup Ramp"
+      columns={["Period", "Warmup Emails/Day", "Cold Emails/Day", "Total/Day", "Notes"]}
+      rows={[
+        { "0": "Days 1-7", "1": "3-10", "2": "0", "3": "3-10", "4": "Warmup only. Do not send any cold email." },
+        { "0": "Days 8-14", "1": "10-15", "2": "0-5", "3": "10-20", "4": "Introduce 2-5 cold sends if engagement is strong." },
+        { "0": "Days 15-21", "1": "15-20", "2": "10-15", "3": "~30", "4": "Gradually shift volume toward cold. Monitor bounce rate." },
+        { "0": "Days 22-28", "1": "15-20", "2": "20-25", "3": "~40", "4": "Approaching target volume. Keep warmup running." },
+        { "0": "Day 29+", "1": "10-15", "2": "30-40", "3": "40-50", "4": "Steady state. Never turn warmup off entirely." },
+      ]}
+    />
+
+    <Callout type="warning" title="Volume ramp rule">
+      <p>Never increase sending volume by more than 20% in a single day. Sudden spikes trigger spam filters and can burn a domain permanently. Patience during warmup saves months of recovery later.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Sending Platform Comparison</h2>
+    <p>
+      Your sending platform manages inbox rotation, warmup, sequences, and deliverability monitoring. The market has consolidated around a few major players.
+    </p>
+
+    <ComparisonTable
+      title="Cold Email Sending Platforms"
+      columns={["Platform", "Starting Price", "Email Accounts", "Built-in Warmup", "A/B Testing", "Standout Feature"]}
+      rows={[
+        { "0": "Instantly", "1": "$37/mo", "2": "Unlimited", "3": "Yes", "4": "A/Z testing on $97 plan", "5": "Largest warmup pool, Deliverability Dashboard" },
+        { "0": "Smartlead", "1": "$39/mo", "2": "Unlimited", "3": "Yes", "4": "A/B on all plans", "5": "Sub-sequence logic, advanced rotation" },
+        { "0": "Lemlist", "1": "$55/user/mo", "2": "3/user", "3": "Yes", "4": "Yes", "5": "Native LinkedIn + email multichannel" },
+        { "0": "Woodpecker", "1": "$20/mo", "2": "Unlimited", "3": "Yes", "4": "Yes", "5": "Agency-friendly, client management" },
+        { "0": "Saleshandy", "1": "$25/mo", "2": "Unlimited", "3": "Yes", "4": "Yes", "5": "Unified inbox, sender rotation" },
+      ]}
+      highlightColumn="Starting Price"
+    />
+
+    <Callout type="tip">
+      <p>For most operators, <strong>Instantly at $97/mo</strong> (Growth plan) is the best value. You get unlimited accounts, built-in warmup, A/Z testing, and the largest deliverability network. Smartlead is the strongest alternative if you need sub-sequence logic.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Technical Authentication Setup</h2>
+    <p>
+      Every sending domain needs three DNS records configured correctly. These authenticate your emails and tell receiving servers your messages are legitimate.
+    </p>
+
+    <CodeBlock title="SPF Record" lang="dns">
+{`v=spf1 include:_spf.google.com include:spf.protection.outlook.com ~all`}
+    </CodeBlock>
+
+    <CodeBlock title="DKIM Record" lang="dns">
+{`; Generated by your email provider — add as a TXT record
+; Host: google._domainkey.yourdomain.com
+; Value: v=DKIM1; k=rsa; p=MIIBIjANBgkqh...`}
+    </CodeBlock>
+
+    <CodeBlock title="DMARC Record" lang="dns">
+{`; TXT record at _dmarc.yourdomain.com
+v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com; pct=100`}
+    </CodeBlock>
+
+    <p>
+      <strong>Custom tracking domain:</strong> Configure a custom tracking domain (e.g., <code>track.yourdomain.com</code>) in your sending platform. This replaces the shared tracking domain, which is often blocklisted, and improves deliverability.
+    </p>
+
+    <Callout type="warning" title="Open tracking kills deliverability">
+      <p>Disable open tracking pixels. They add invisible images that spam filters recognize as bulk-send indicators. Open rate data is unreliable anyway — Apple Mail Privacy Protection inflates opens to near 100%. Track reply rates instead.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <Diagram
+      src="/diagrams/email-infra.svg"
+      alt="Email infrastructure diagram showing domain setup, provider split, warmup flow, and sending platform integration"
+      caption="Complete email infrastructure — domains split across Google and Microsoft, warmup pools, and sending platform orchestration"
+    />
+  </section>
+
+  <section class="section">
+    <h2>Infrastructure Cost Breakdown</h2>
+    <p>
+      A standard 10-domain setup with 25 inboxes runs approximately $300/month. This is the non-negotiable foundation cost.
+    </p>
+
+    <ComparisonTable
+      title="Monthly Infrastructure Costs (Standard Setup)"
+      columns={["Item", "Quantity", "Unit Cost", "Monthly Cost"]}
+      rows={[
+        { "0": "Domains (.com)", "1": "10", "2": "$10/yr each", "3": "$8/mo amortized" },
+        { "0": "Google Workspace inboxes", "1": "15", "2": "$7/mo", "3": "$105/mo" },
+        { "0": "Microsoft 365 inboxes", "1": "10", "2": "$6/mo", "3": "$60/mo" },
+        { "0": "Instantly (Growth plan)", "1": "1", "2": "$97/mo", "3": "$97/mo" },
+        { "0": "Custom tracking domains", "1": "—", "2": "Included", "3": "$0" },
+        { "0": "DNS/Cloudflare", "1": "—", "2": "Free tier", "3": "$0" },
+      ]}
+    />
+
+    <Callout type="metric" title="Total infrastructure cost">
+      <p><strong>~$270-$302/month</strong> for a standard setup sending 1,000 emails/day across 25 inboxes on 10 domains. This scales linearly — double the domains and inboxes to double volume.</p>
+    </Callout>
+  </section>
+
+  <FurtherReading items={[
+    {
+      title: "How to Master SPF, DKIM, and DMARC for Cold Email",
+      url: "https://instantly.ai/blog/spf-dkim-and-dmarc-deliverability/",
+      source: "Instantly",
+      summary: "Step-by-step DNS record setup with cold-email-specific advice, tying authentication directly to warmup timelines and inbox placement rates."
+    },
+    {
+      title: "Email Warmup Guide for High-Deliverability Outreach",
+      url: "https://instantly.ai/blog/email-warmup-guide/",
+      source: "Instantly",
+      summary: "The full warmup lifecycle from 10 emails/day to full volume. Includes the critical rule of keeping cold outreach to 20-30% of daily volume during early warmup."
+    },
+    {
+      title: "Gmail & Yahoo Email Sender Requirements 2024: Actionable Guide",
+      url: "https://mailtrap.io/blog/gmail-yahoo-email-sender-requirements/",
+      source: "Mailtrap",
+      summary: "Technical breakdown of February 2024 enforcement changes — SPF/DKIM/DMARC mandates, one-click unsubscribe, and the 0.3% spam complaint threshold with implementation steps."
+    },
+    {
+      title: "February 2024 Gmail Guidelines: How Cold Emailers Should Adapt",
+      url: "https://woodpecker.co/blog/gmail-rules-changes-february-2024/",
+      source: "Woodpecker",
+      summary: "What Gmail changes mean specifically for outbound practitioners — how the 5,000-message threshold applies, what counts as bulk, and tactical adjustments for cold senders."
+    },
+    {
+      title: "Cold Email Infrastructure Setup: Startup to Enterprise",
+      url: "https://instantly.ai/blog/cold-email-infrastructure/",
+      source: "Instantly",
+      summary: "Comprehensive infrastructure blueprint covering dedicated sending domains, mailbox provisioning across Google and Microsoft, custom tracking domains, and domain-to-volume calculations."
+    },
+    {
+      title: "How to Check and Improve Email Domain Reputation",
+      url: "https://mailtrap.io/blog/email-domain-reputation/",
+      source: "Mailtrap",
+      summary: "Deep dive on monitoring domain reputation via Google Postmaster Tools, Sender Score, and Microsoft SNDS with specific benchmarks and remediation steps when reputation drops."
+    },
+    {
+      title: "Mastering Cold Email Inbox Rotation for 100+ Accounts",
+      url: "https://instantly.ai/blog/inbox-rotation/",
+      source: "Instantly",
+      summary: "The most detailed practitioner guide on managing large inbox pools — provider diversification, per-inbox daily limits, automatic pause triggers, and account-count calculations."
+    },
+    {
+      title: "Smartlead vs Instantly: Which is Best for Cold Email?",
+      url: "https://www.saleshandy.com/blog/smartlead-vs-instantly/",
+      source: "SalesHandy",
+      summary: "Third-party comparison avoiding vendor bias. Covers pricing math, deliverability benchmarks, campaign builder differences, and which tool suits agencies vs. solopreneurs."
+    },
+    {
+      title: "Google Postmaster Tools Tutorial",
+      url: "https://mailtrap.io/blog/google-postmaster-tools/",
+      source: "Mailtrap",
+      summary: "Hands-on walkthrough of setting up Postmaster Tools, verifying your domain, and interpreting dashboards for spam rate, IP reputation, and authentication compliance."
+    },
+    {
+      title: "How to Safely Scale Up Cold Email Outreach",
+      url: "https://woodpecker.co/blog/safely-scale-up-cold-email-outreach/",
+      source: "Woodpecker",
+      summary: "Moving from 50 to 1,000+ emails/day without triggering spam filters. Covers account-to-volume ratios, ramp schedules, and when to add new domains vs. new mailboxes."
+    }
+  ]} />
+</LayerLayout>
+
+<style>
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .section p {
+    max-width: var(--content-width);
+    margin-bottom: 1rem;
+  }
+
+  .section p code {
+    background: var(--bg-alt);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.85em;
+  }
+</style>
