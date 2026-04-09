@@ -1,0 +1,287 @@
+---
+import LayerLayout from '../layouts/LayerLayout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import Callout from '../components/Callout.astro';
+import FlowStep from '../components/FlowStep.astro';
+import FurtherReading from '../components/FurtherReading.astro';
+---
+
+<LayerLayout
+  layerNumber={6}
+  title="Calendar Booking & CRM"
+  subtitle="Convert positive replies into booked meetings with full context. Never waste a warm lead by sending them to a bare scheduling link."
+>
+  <section class="section">
+    <h2>Never Put a Booking Link in the First Email</h2>
+    <p>
+      Including a scheduling link in your initial cold email is one of the most common mistakes. It signals automation, feels presumptuous, and tanks reply rates. The booking link is a conversion tool, not an opening move.
+    </p>
+    <p>
+      The correct sequence: send the cold email without any link. Wait for a positive reply. Then, in your response, introduce the booking link naturally: <em>"Happy to chat more about this -- here's a link to grab 15 minutes that works for you."</em>
+    </p>
+    <p>
+      This approach respects the prospect's attention, builds rapport through the reply exchange, and positions the meeting as a mutual next step rather than a demand.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Booking Tool Comparison</h2>
+    <p>You need a scheduling tool that integrates with your calendar, supports round-robin for teams, and ideally connects to your CRM and n8n via webhooks.</p>
+
+    <ComparisonTable
+      title="Scheduling Tools"
+      columns={["Tool", "Free Tier", "Paid", "Self-Hostable", "Best For"]}
+      highlightColumn="Tool"
+      rows={[
+        { Tool: "Cal.com", "Free Tier": "Unlimited events", Paid: "$15/mo Teams", "Self-Hostable": "Yes", "Best For": "Tech teams, self-hosters" },
+        { Tool: "Calendly", "Free Tier": "1 event type", Paid: "$12/mo Standard", "Self-Hostable": "No", "Best For": "Simple scheduling" },
+        { Tool: "SavvyCal", "Free Tier": "Polls free", Paid: "$12/mo Basic", "Self-Hostable": "No", "Best For": "Prospect-friendly UX" },
+        { Tool: "TidyCal", "Free Tier": "Limited", Paid: "$29 lifetime", "Self-Hostable": "No", "Best For": "Budget one-time purchase" },
+        { Tool: "HubSpot Meetings", "Free Tier": "1 link free", Paid: "$15/mo Starter", "Self-Hostable": "No", "Best For": "HubSpot CRM users" },
+      ]}
+    />
+  </section>
+
+  <section class="section">
+    <h2>Cal.com Deep Dive</h2>
+    <p>
+      Cal.com is the standout choice for a DevOps-oriented outbound agency. It is fully open source, offers unlimited everything on the free tier, and can be self-hosted with Docker in under an hour.
+    </p>
+
+    <Callout type="tip" title="Why Cal.com Wins">
+      <p>
+        <strong>Open source and self-hostable.</strong> Deploy with Docker Compose on any VPS. You control the data, avoid per-seat pricing, and get unlimited event types, booking pages, and integrations for free.
+      </p>
+      <p>
+        <strong>Webhooks and API.</strong> Cal.com fires webhooks on every booking event -- created, rescheduled, cancelled. Wire these directly into n8n to trigger pre-call research, CRM updates, Slack notifications, and calendar briefings automatically.
+      </p>
+      <p>
+        <strong>Round-robin and team features.</strong> Distribute meetings across team members with availability-aware routing, all included in the self-hosted version.
+      </p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Pre-Call Context Automation</h2>
+    <p>
+      When a meeting is booked, you have a window before the call to gather intelligence. Automate this entirely so your sales team walks into every call prepared.
+    </p>
+
+    <div class="flow">
+      <FlowStep
+        number={1}
+        title="Booking Webhook Fires"
+        description="Cal.com sends a webhook to n8n with the attendee's email, name, meeting time, and any custom form fields you configured."
+        color="var(--green)"
+      />
+      <FlowStep
+        number={2}
+        title="n8n Workflow Triggers"
+        description="The webhook triggers an n8n workflow that orchestrates the entire pre-call research pipeline in parallel."
+        color="var(--green)"
+      />
+      <FlowStep
+        number={3}
+        title="Clay / Apollo Enrichment"
+        description="Pull company data, funding stage, employee count, tech stack, and recent news. Clay waterfall enrichment checks multiple providers for maximum coverage."
+        color="var(--green)"
+      />
+      <FlowStep
+        number={4}
+        title="LinkedIn Data Pull"
+        description="Retrieve the prospect's LinkedIn profile, recent posts, job history, and mutual connections. Identify conversation starters and rapport-building angles."
+        color="var(--green)"
+      />
+      <FlowStep
+        number={5}
+        title="Email Thread + Sentiment"
+        description="Pull the full email thread that led to the booking. Summarize the conversation, identify what triggered their interest, and flag any concerns or objections mentioned."
+        color="var(--green)"
+      />
+      <FlowStep
+        number={6}
+        title="Push to CRM + Slack + Calendar"
+        description="Create a structured pre-call brief and push it to the CRM contact record, post a summary in a Slack channel, and add it as a note on the calendar event."
+        color="var(--green)"
+        isLast
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>CRM Comparison</h2>
+    <p>Your CRM is the single source of truth for every prospect interaction. Choose based on your team size and whether outbound is the primary motion.</p>
+
+    <ComparisonTable
+      title="CRM Options for Cold Outbound"
+      columns={["CRM", "Price", "Outbound Fit", "Notes"]}
+      highlightColumn="CRM"
+      rows={[
+        { CRM: "HubSpot Free", Price: "$0", "Outbound Fit": "Good", Notes: "Generous free tier, strong integrations, scales to paid tiers" },
+        { CRM: "Pipedrive", Price: "$14/mo", "Outbound Fit": "Best visual", Notes: "Kanban pipeline view, intuitive drag-and-drop, good API" },
+        { CRM: "Close CRM", Price: "$29/mo", "Outbound Fit": "Built for outbound", Notes: "Built-in calling, email sequences, power dialer, SMS" },
+        { CRM: "Folk", Price: "$20/mo", "Outbound Fit": "Agency-friendly", Notes: "Lightweight, great for managing multiple client pipelines" },
+        { CRM: "Twenty CRM", Price: "Free (self-hosted)", "Outbound Fit": "Good", Notes: "Open source, Docker deploy, full control, growing fast" },
+      ]}
+    />
+
+    <Callout type="tip" title="Self-Hosted CRM">
+      <p>Twenty CRM is the open-source alternative worth watching. Self-host it alongside n8n and Cal.com on the same VPS. Eliminates per-seat CRM costs entirely -- a significant advantage when managing multiple clients.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>CRM Fields to Track</h2>
+    <p>Set up your CRM schema before the first campaign launches. Retrofitting fields later means lost data and broken reports.</p>
+
+    <div class="field-grid">
+      <div class="field-group">
+        <h3>Contact Details</h3>
+        <ul>
+          <li>Full name, email, phone</li>
+          <li>LinkedIn URL</li>
+          <li>Job title and seniority level</li>
+          <li>Location / timezone</li>
+        </ul>
+      </div>
+
+      <div class="field-group">
+        <h3>Company Firmographics</h3>
+        <ul>
+          <li>Company name, domain, industry</li>
+          <li>Employee count and revenue range</li>
+          <li>Funding stage and recent raises</li>
+          <li>Tech stack (from enrichment)</li>
+        </ul>
+      </div>
+
+      <div class="field-group">
+        <h3>Outreach History</h3>
+        <ul>
+          <li>Campaign name and sequence</li>
+          <li>Emails sent, opened, replied</li>
+          <li>Reply sentiment (positive / neutral / negative)</li>
+          <li>Last contacted date</li>
+        </ul>
+      </div>
+
+      <div class="field-group">
+        <h3>Pipeline Stages</h3>
+        <ul>
+          <li>New Lead &rarr; Contacted &rarr; Replied &rarr; Meeting Booked &rarr; Meeting Held &rarr; Proposal &rarr; Closed Won / Lost</li>
+          <li>Stage entry date (for velocity tracking)</li>
+          <li>Deal value estimate</li>
+        </ul>
+      </div>
+
+      <div class="field-group">
+        <h3>Meeting Outcomes</h3>
+        <ul>
+          <li>Meeting date and duration</li>
+          <li>Meeting notes and next steps</li>
+          <li>Follow-up tasks assigned</li>
+          <li>Qualified / Disqualified reason</li>
+        </ul>
+      </div>
+
+      <div class="field-group">
+        <h3>Attribution</h3>
+        <ul>
+          <li>Lead source (which campaign, which list)</li>
+          <li>Data provider used for enrichment</li>
+          <li>Which email in the sequence got the reply</li>
+          <li>Time from first touch to meeting booked</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <FurtherReading items={[
+    {
+      title: "Round Robin Scheduling for Sales Teams",
+      url: "https://cal.com/blog/round-robin-scheduling-sales",
+      source: "Cal.com",
+      summary: "Cal.com's guide to configuring round-robin scheduling — strict vs. flexible rotation, weighted distribution for uneven workloads, and embedding booking links for outbound lead routing."
+    },
+    {
+      title: "Why Routing Forms Are a Game-Changer for Scheduling",
+      url: "https://cal.com/blog/why-cal-com-s-routing-forms-are-a-game-changer-for-scheduling",
+      source: "Cal.com",
+      summary: "How routing forms collect qualifying information before booking and automatically direct prospects to the right team member based on geography, company size, or deal stage."
+    },
+    {
+      title: "Close CRM Review: Power Dialer, Pricing, and Pros",
+      url: "https://www.authencio.com/blog/close-crm-review-power-dialer-pricing-pros-cons-competitors",
+      source: "Authencio",
+      summary: "In-depth independent review of Close CRM's native power dialer, built-in email sequencing, and unified inbox — the features purpose-built for high-velocity outbound teams."
+    },
+    {
+      title: "Self-Hosting Twenty CRM: A Complete Guide",
+      url: "https://dev.to/raju_gangitla_91920e1427f/self-hosting-twenty-crm-a-complete-guide-559n",
+      source: "DEV Community",
+      summary: "Walkthrough for self-hosting Twenty (the open-source Salesforce alternative) covering server prep, Docker Compose deployment, and configuration for full data ownership without SaaS fees."
+    },
+    {
+      title: "My Experience With Twenty CRM",
+      url: "https://dev.to/vardhaman619/my-experience-with-modern-open-source-crm-twenty-crm-2hen",
+      source: "DEV Community",
+      summary: "Practitioner review covering onboarding experience, UI quality, customization capabilities, and limitations compared to commercial CRMs. Useful for evaluating if Twenty is production-ready."
+    },
+    {
+      title: "How AI Agents Automate Prospect Research for SDRs",
+      url: "https://datagrid.com/blog/ai-agents-automate-prospect-research-sales-development-representatives",
+      source: "DataGrid",
+      summary: "How AI agents autonomously perform pre-call research — analyzing company structure, competitive landscape, and pain points from public sources — collapsing 20 minutes of prep into seconds."
+    }
+  ]} />
+</LayerLayout>
+
+<style>
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .section p {
+    max-width: var(--content-width);
+  }
+
+  .flow {
+    margin-top: 1.5rem;
+    max-width: var(--content-width);
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .field-group {
+    background: var(--bg-alt);
+    border: 1px solid var(--base2);
+    border-radius: 6px;
+    padding: 1.25rem;
+  }
+
+  .field-group h3 {
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--text-heading);
+  }
+
+  .field-group ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .field-group li {
+    margin-bottom: 0.3rem;
+  }
+</style>
