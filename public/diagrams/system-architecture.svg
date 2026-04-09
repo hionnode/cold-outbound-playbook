@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" font-family="monospace">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#586e75"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="780" fill="#fdf6e3" rx="8"/>
+
+  <!-- Title -->
+  <text x="550" y="35" text-anchor="middle" font-size="22" font-weight="bold" fill="#002b36">Cold Outbound System Architecture</text>
+  <text x="550" y="58" text-anchor="middle" font-size="14" fill="#586e75">6-Layer Automated Acquisition Engine</text>
+
+  <!-- Orchestration zone -->
+  <rect x="20" y="75" width="1060" height="680" rx="8" fill="#eee8d5" fill-opacity="0.5" stroke="#93a1a1" stroke-width="1"/>
+  <text x="40" y="98" font-size="13" fill="#586e75">n8n Orchestration Layer (Self-Hosted)</text>
+
+  <!-- Layer 1: Lead Sourcing -->
+  <rect x="40" y="120" width="160" height="60" rx="6" fill="#a5d8ff" stroke="#268bd2" stroke-width="2"/>
+  <text x="120" y="147" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Apollo.io</text>
+  <text x="120" y="165" text-anchor="middle" font-size="11" fill="#073642">Lead Data</text>
+
+  <line x1="200" y1="150" x2="260" y2="150" stroke="#586e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="260" y="120" width="160" height="60" rx="6" fill="#d0bfff" stroke="#6c71c4" stroke-width="2"/>
+  <text x="340" y="147" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Clay</text>
+  <text x="340" y="165" text-anchor="middle" font-size="11" fill="#073642">Enrichment</text>
+
+  <line x1="420" y1="150" x2="480" y2="150" stroke="#586e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="480" y="120" width="170" height="60" rx="6" fill="#b2f2bb" stroke="#859900" stroke-width="2"/>
+  <text x="565" y="147" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">MillionVerifier</text>
+  <text x="565" y="165" text-anchor="middle" font-size="11" fill="#073642">Email Verify</text>
+
+  <text x="40" y="200" font-size="12" font-weight="bold" fill="#268bd2">Layer 1: Lead Sourcing</text>
+
+  <!-- Layer 2: Email Infrastructure -->
+  <rect x="720" y="120" width="340" height="60" rx="6" fill="#ffd8a8" stroke="#cb4b16" stroke-width="2"/>
+  <text x="890" y="147" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Email Infrastructure</text>
+  <text x="890" y="165" text-anchor="middle" font-size="11" fill="#073642">10+ Domains | 30 Inboxes | SPF/DKIM/DMARC</text>
+
+  <text x="720" y="200" font-size="12" font-weight="bold" fill="#cb4b16">Layer 2: Deliverability</text>
+
+  <!-- Connector down from L1 -->
+  <line x1="565" y1="180" x2="565" y2="240" stroke="#586e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: AI Personalization -->
+  <rect x="260" y="240" width="260" height="60" rx="6" fill="#d0bfff" stroke="#6c71c4" stroke-width="2"/>
+  <text x="390" y="267" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Claude / GPT API</text>
+  <text x="390" y="285" text-anchor="middle" font-size="11" fill="#073642">AI Personalization</text>
+
+  <text x="260" y="320" font-size="12" font-weight="bold" fill="#6c71c4">Layer 3: Personalization</text>
+
+  <!-- Arrow to L4 -->
+  <line x1="520" y1="270" x2="600" y2="270" stroke="#586e75" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Sending -->
+  <rect x="600" y="240" width="290" height="60" rx="6" fill="#c3fae8" stroke="#2aa198" stroke-width="2"/>
+  <text x="745" y="267" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Instantly / Smartlead</text>
+  <text x="745" y="285" text-anchor="middle" font-size="11" fill="#073642">Send + Warmup + Track</text>
+
+  <text x="600" y="320" font-size="12" font-weight="bold" fill="#2aa198">Layer 4: Sequences</text>
+
+  <!-- Arrow down with label -->
+  <line x1="745" y1="300" x2="745" y2="370" stroke="#586e75" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="755" y="342" font-size="10" fill="#586e75">Reply webhook</text>
+
+  <!-- Layer 5: Reply Routing -->
+  <rect x="260" y="370" width="200" height="60" rx="6" fill="#d0bfff" stroke="#d33682" stroke-width="2"/>
+  <text x="360" y="397" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">OpenAI / Claude</text>
+  <text x="360" y="415" text-anchor="middle" font-size="11" fill="#073642">Classify Reply</text>
+
+  <line x1="460" y1="400" x2="520" y2="400" stroke="#d33682" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="370" width="380" height="60" rx="6" fill="#ffc9c9" stroke="#d33682" stroke-width="2"/>
+  <text x="710" y="397" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Reply Router</text>
+  <text x="710" y="415" text-anchor="middle" font-size="11" fill="#073642">Interested | OOO | Unsub | Objection | Referral</text>
+
+  <text x="520" y="450" font-size="12" font-weight="bold" fill="#d33682">Layer 5: Reply Routing</text>
+
+  <!-- Arrows down to L6 -->
+  <line x1="620" y1="430" x2="530" y2="500" stroke="#859900" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="710" y1="430" x2="710" y2="500" stroke="#859900" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="800" y1="430" x2="890" y2="500" stroke="#859900" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 6: Booking & CRM -->
+  <rect x="430" y="500" width="180" height="60" rx="6" fill="#b2f2bb" stroke="#859900" stroke-width="2"/>
+  <text x="520" y="527" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Cal.com</text>
+  <text x="520" y="545" text-anchor="middle" font-size="11" fill="#073642">Self-Hosted Booking</text>
+
+  <rect x="630" y="500" width="180" height="60" rx="6" fill="#b2f2bb" stroke="#859900" stroke-width="2"/>
+  <text x="720" y="527" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Twenty CRM</text>
+  <text x="720" y="545" text-anchor="middle" font-size="11" fill="#073642">Self-Hosted Pipeline</text>
+
+  <rect x="830" y="500" width="160" height="60" rx="6" fill="#fff3bf" stroke="#b58900" stroke-width="2"/>
+  <text x="910" y="527" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Slack</text>
+  <text x="910" y="545" text-anchor="middle" font-size="11" fill="#073642">Hot Lead Alerts</text>
+
+  <text x="550" y="585" font-size="12" font-weight="bold" fill="#859900">Layer 6: Calendar Booking &amp; CRM</text>
+
+  <!-- Legend -->
+  <rect x="40" y="620" width="1020" height="50" rx="6" fill="#eee8d5" fill-opacity="0.7" stroke="#93a1a1" stroke-width="1"/>
+  <rect x="60" y="638" width="14" height="14" rx="2" fill="#a5d8ff" stroke="#268bd2"/>
+  <text x="80" y="650" font-size="11" fill="#586e75">Data Source</text>
+  <rect x="200" y="638" width="14" height="14" rx="2" fill="#d0bfff" stroke="#6c71c4"/>
+  <text x="220" y="650" font-size="11" fill="#586e75">AI Processing</text>
+  <rect x="360" y="638" width="14" height="14" rx="2" fill="#b2f2bb" stroke="#859900"/>
+  <text x="380" y="650" font-size="11" fill="#586e75">Self-Hosted</text>
+  <rect x="500" y="638" width="14" height="14" rx="2" fill="#ffd8a8" stroke="#cb4b16"/>
+  <text x="520" y="650" font-size="11" fill="#586e75">SaaS Infrastructure</text>
+  <rect x="690" y="638" width="14" height="14" rx="2" fill="#ffc9c9" stroke="#d33682"/>
+  <text x="710" y="650" font-size="11" fill="#586e75">Routing Logic</text>
+  <rect x="850" y="638" width="14" height="14" rx="2" fill="#fff3bf" stroke="#b58900"/>
+  <text x="870" y="650" font-size="11" fill="#586e75">Notifications</text>
+
+  <!-- Metrics strip -->
+  <text x="550" y="710" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">Target Metrics</text>
+  <text x="140" y="735" text-anchor="middle" font-size="11" fill="#859900">Bounce &lt;2%</text>
+  <text x="330" y="735" text-anchor="middle" font-size="11" fill="#859900">Spam &lt;0.1%</text>
+  <text x="520" y="735" text-anchor="middle" font-size="11" fill="#268bd2">Reply 3-8%</text>
+  <text x="710" y="735" text-anchor="middle" font-size="11" fill="#268bd2">10-30 meetings/mo</text>
+  <text x="920" y="735" text-anchor="middle" font-size="11" fill="#2aa198">$20-50/meeting</text>
+</svg>

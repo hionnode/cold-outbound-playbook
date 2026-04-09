@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="monospace">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#586e75"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#268bd2"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="500" fill="#fdf6e3" rx="8"/>
+
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#002b36">Lead Sourcing Pipeline</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12" fill="#586e75">Automated Weekly List Refresh</text>
+
+  <!-- n8n trigger -->
+  <rect x="40" y="80" width="150" height="55" rx="6" fill="#c3fae8" stroke="#2aa198" stroke-width="2"/>
+  <text x="115" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">n8n Trigger</text>
+  <text x="115" y="120" text-anchor="middle" font-size="10" fill="#073642">Weekly Schedule</text>
+
+  <line x1="190" y1="107" x2="240" y2="107" stroke="#586e75" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Apollo -->
+  <rect x="240" y="80" width="150" height="55" rx="6" fill="#a5d8ff" stroke="#268bd2" stroke-width="2"/>
+  <text x="315" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">Apollo API</text>
+  <text x="315" y="120" text-anchor="middle" font-size="10" fill="#073642">ICP-Matched Search</text>
+
+  <line x1="390" y1="107" x2="440" y2="107" stroke="#586e75" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Clay -->
+  <rect x="440" y="80" width="160" height="55" rx="6" fill="#d0bfff" stroke="#6c71c4" stroke-width="2"/>
+  <text x="520" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">Clay Waterfall</text>
+  <text x="520" y="120" text-anchor="middle" font-size="10" fill="#073642">150+ Provider Enrich</text>
+
+  <line x1="600" y1="107" x2="650" y2="107" stroke="#586e75" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Verify -->
+  <rect x="650" y="80" width="170" height="55" rx="6" fill="#b2f2bb" stroke="#859900" stroke-width="2"/>
+  <text x="735" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">MillionVerifier</text>
+  <text x="735" y="120" text-anchor="middle" font-size="10" fill="#073642">Target &lt;2% bounce</text>
+
+  <!-- Arrow down -->
+  <line x1="735" y1="135" x2="735" y2="175" stroke="#586e75" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- AI Personalize -->
+  <rect x="600" y="175" width="200" height="55" rx="6" fill="#d0bfff" stroke="#6c71c4" stroke-width="2"/>
+  <text x="700" y="199" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">Claude / GPT API</text>
+  <text x="700" y="215" text-anchor="middle" font-size="10" fill="#073642">Generate First Lines</text>
+
+  <line x1="600" y1="202" x2="550" y2="202" stroke="#586e75" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Push to platform -->
+  <rect x="350" y="175" width="200" height="55" rx="6" fill="#ffd8a8" stroke="#cb4b16" stroke-width="2"/>
+  <text x="450" y="199" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">Instantly / Smartlead</text>
+  <text x="450" y="215" text-anchor="middle" font-size="10" fill="#073642">Auto-Add to Campaign</text>
+
+  <!-- Intent Signals section -->
+  <rect x="40" y="270" width="820" height="210" rx="8" fill="#eee8d5" fill-opacity="0.5" stroke="#93a1a1" stroke-width="1"/>
+  <text x="60" y="295" font-size="14" font-weight="bold" fill="#002b36">Intent Signals That Drive Reply Rates</text>
+  <text x="60" y="312" font-size="11" fill="#586e75">1 signal = warm | 2 signals = hot | 3 signals = on fire</text>
+
+  <rect x="60" y="330" width="170" height="45" rx="5" fill="#a5d8ff" stroke="#268bd2" stroke-width="1.5"/>
+  <text x="145" y="349" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">Funding Round</text>
+  <text x="145" y="365" text-anchor="middle" font-size="9" fill="#586e75">Score: 30pts</text>
+
+  <rect x="250" y="330" width="170" height="45" rx="5" fill="#b2f2bb" stroke="#859900" stroke-width="1.5"/>
+  <text x="335" y="349" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">Job Postings</text>
+  <text x="335" y="365" text-anchor="middle" font-size="9" fill="#586e75">Score: 20pts</text>
+
+  <rect x="440" y="330" width="170" height="45" rx="5" fill="#d0bfff" stroke="#6c71c4" stroke-width="1.5"/>
+  <text x="525" y="349" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">Tech Stack Changes</text>
+  <text x="525" y="365" text-anchor="middle" font-size="9" fill="#586e75">Score: 15pts</text>
+
+  <rect x="630" y="330" width="170" height="45" rx="5" fill="#ffd8a8" stroke="#cb4b16" stroke-width="1.5"/>
+  <text x="715" y="349" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">Exec Changes</text>
+  <text x="715" y="365" text-anchor="middle" font-size="9" fill="#586e75">Score: 25pts</text>
+
+  <!-- Scoring thresholds -->
+  <rect x="60" y="395" width="210" height="35" rx="4" fill="#ffc9c9" stroke="#dc322f" stroke-width="1.5"/>
+  <text x="165" y="417" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">&gt;50pts: Priority Outreach</text>
+
+  <rect x="290" y="395" width="210" height="35" rx="4" fill="#fff3bf" stroke="#b58900" stroke-width="1.5"/>
+  <text x="395" y="417" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">30-50pts: Add to Sequence</text>
+
+  <rect x="520" y="395" width="210" height="35" rx="4" fill="#eee8d5" stroke="#93a1a1" stroke-width="1.5"/>
+  <text x="625" y="417" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">&lt;30pts: Nurture Only</text>
+
+  <!-- Cost callout -->
+  <rect x="40" y="455" width="350" height="30" rx="4" fill="#c3fae8" stroke="#2aa198" stroke-width="1"/>
+  <text x="215" y="475" text-anchor="middle" font-size="11" fill="#002b36">Budget: $196/mo (1-2K leads) | Growth: $641/mo (2-5K leads)</text>
+</svg>

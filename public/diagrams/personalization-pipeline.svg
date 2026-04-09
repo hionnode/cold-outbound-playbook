@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="monospace">
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#586e75"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="400" fill="#fdf6e3" rx="8"/>
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#002b36">Self-Hosted Personalization Pipeline</text>
+  <text x="400" y="50" text-anchor="middle" font-size="12" fill="#586e75">n8n + API | ~$150/month operating cost</text>
+
+  <!-- Step 1 -->
+  <rect x="30" y="80" width="150" height="50" rx="6" fill="#c3fae8" stroke="#2aa198" stroke-width="2"/>
+  <text x="105" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">1. n8n Trigger</text>
+  <text x="105" y="118" text-anchor="middle" font-size="9" fill="#586e75">Fetch leads</text>
+
+  <line x1="180" y1="105" x2="220" y2="105" stroke="#586e75" stroke-width="2" marker-end="url(#pa)"/>
+
+  <!-- Step 2 -->
+  <rect x="220" y="80" width="160" height="50" rx="6" fill="#a5d8ff" stroke="#268bd2" stroke-width="2"/>
+  <text x="300" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">2. Apify / Jina.ai</text>
+  <text x="300" y="118" text-anchor="middle" font-size="9" fill="#586e75">Scrape website</text>
+
+  <line x1="380" y1="105" x2="420" y2="105" stroke="#586e75" stroke-width="2" marker-end="url(#pa)"/>
+
+  <!-- Step 3 -->
+  <rect x="420" y="80" width="160" height="50" rx="6" fill="#d0bfff" stroke="#6c71c4" stroke-width="2"/>
+  <text x="500" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">3. Clay / Apollo</text>
+  <text x="500" y="118" text-anchor="middle" font-size="9" fill="#586e75">Company enrichment</text>
+
+  <line x1="580" y1="105" x2="620" y2="105" stroke="#586e75" stroke-width="2" marker-end="url(#pa)"/>
+
+  <!-- Step 4 -->
+  <rect x="620" y="80" width="150" height="50" rx="6" fill="#d0bfff" stroke="#6c71c4" stroke-width="2"/>
+  <text x="695" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">4. Claude API</text>
+  <text x="695" y="118" text-anchor="middle" font-size="9" fill="#586e75">Generate first line</text>
+
+  <!-- Arrow down -->
+  <line x1="695" y1="130" x2="695" y2="170" stroke="#586e75" stroke-width="2" marker-end="url(#pa)"/>
+
+  <!-- Step 5 -->
+  <rect x="550" y="170" width="180" height="50" rx="6" fill="#fff3bf" stroke="#b58900" stroke-width="2"/>
+  <text x="640" y="192" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">5. QA Filter</text>
+  <text x="640" y="208" text-anchor="middle" font-size="9" fill="#586e75">Spot-check 10-20%</text>
+
+  <line x1="550" y1="195" x2="510" y2="195" stroke="#586e75" stroke-width="2" marker-end="url(#pa)"/>
+
+  <!-- Step 6 -->
+  <rect x="320" y="170" width="190" height="50" rx="6" fill="#ffd8a8" stroke="#cb4b16" stroke-width="2"/>
+  <text x="415" y="192" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">6. Push to Instantly</text>
+  <text x="415" y="208" text-anchor="middle" font-size="9" fill="#586e75">Enter campaign</text>
+
+  <!-- Personalization levels comparison -->
+  <rect x="30" y="250" width="740" height="130" rx="6" fill="#eee8d5" fill-opacity="0.5" stroke="#93a1a1" stroke-width="1"/>
+  <text x="50" y="275" font-size="13" font-weight="bold" fill="#002b36">Personalization Impact on Reply Rates</text>
+
+  <rect x="50" y="290" width="90" height="70" rx="4" fill="#ffc9c9" stroke="#dc322f" stroke-width="1"/>
+  <text x="95" y="315" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">None</text>
+  <text x="95" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc322f">1-2%</text>
+  <text x="95" y="350" text-anchor="middle" font-size="8" fill="#586e75">Template blast</text>
+
+  <rect x="160" y="290" width="100" height="70" rx="4" fill="#ffd8a8" stroke="#cb4b16" stroke-width="1"/>
+  <text x="210" y="315" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Basic</text>
+  <text x="210" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#cb4b16">3-5%</text>
+  <text x="210" y="350" text-anchor="middle" font-size="8" fill="#586e75">Name, company</text>
+
+  <rect x="280" y="290" width="110" height="70" rx="4" fill="#fff3bf" stroke="#b58900" stroke-width="1"/>
+  <text x="335" y="315" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Segment</text>
+  <text x="335" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#b58900">5-9%</text>
+  <text x="335" y="350" text-anchor="middle" font-size="8" fill="#586e75">Industry context</text>
+
+  <rect x="410" y="290" width="130" height="70" rx="4" fill="#c3fae8" stroke="#2aa198" stroke-width="1"/>
+  <text x="475" y="315" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">1 Trigger</text>
+  <text x="475" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#2aa198">8-15%</text>
+  <text x="475" y="350" text-anchor="middle" font-size="8" fill="#586e75">Timely + specific</text>
+
+  <rect x="560" y="290" width="130" height="70" rx="4" fill="#b2f2bb" stroke="#859900" stroke-width="2"/>
+  <text x="625" y="315" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Deep Research</text>
+  <text x="625" y="335" text-anchor="middle" font-size="14" font-weight="bold" fill="#859900">15-25%</text>
+  <text x="625" y="350" text-anchor="middle" font-size="8" fill="#586e75">Multi-signal</text>
+</svg>

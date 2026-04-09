@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="monospace">
+  <defs>
+    <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#586e75"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="480" fill="#fdf6e3" rx="8"/>
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#002b36">Reply Routing Architecture</text>
+
+  <!-- Webhook trigger -->
+  <rect x="300" y="55" width="200" height="45" rx="6" fill="#ffd8a8" stroke="#cb4b16" stroke-width="2"/>
+  <text x="400" y="82" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">Reply Detected (Webhook)</text>
+
+  <line x1="400" y1="100" x2="400" y2="130" stroke="#586e75" stroke-width="2" marker-end="url(#ra)"/>
+
+  <!-- AI Classify -->
+  <rect x="290" y="130" width="220" height="45" rx="6" fill="#d0bfff" stroke="#6c71c4" stroke-width="2"/>
+  <text x="400" y="157" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">AI Categorize (90-97%)</text>
+
+  <!-- Fan out arrows -->
+  <line x1="300" y1="175" x2="100" y2="220" stroke="#859900" stroke-width="2" marker-end="url(#ra)"/>
+  <line x1="360" y1="175" x2="280" y2="220" stroke="#268bd2" stroke-width="2" marker-end="url(#ra)"/>
+  <line x1="400" y1="175" x2="400" y2="220" stroke="#b58900" stroke-width="2" marker-end="url(#ra)"/>
+  <line x1="440" y1="175" x2="520" y2="220" stroke="#dc322f" stroke-width="2" marker-end="url(#ra)"/>
+  <line x1="500" y1="175" x2="680" y2="220" stroke="#d33682" stroke-width="2" marker-end="url(#ra)"/>
+
+  <!-- Category boxes -->
+  <!-- Interested -->
+  <rect x="30" y="220" width="150" height="50" rx="6" fill="#b2f2bb" stroke="#859900" stroke-width="2"/>
+  <text x="105" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">INTERESTED</text>
+  <text x="105" y="258" text-anchor="middle" font-size="9" fill="#586e75">Buying intent</text>
+
+  <!-- Objection -->
+  <rect x="210" y="220" width="140" height="50" rx="6" fill="#a5d8ff" stroke="#268bd2" stroke-width="2"/>
+  <text x="280" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">OBJECTION</text>
+  <text x="280" y="258" text-anchor="middle" font-size="9" fill="#586e75">Has concerns</text>
+
+  <!-- OOO -->
+  <rect x="370" y="220" width="100" height="50" rx="6" fill="#fff3bf" stroke="#b58900" stroke-width="2"/>
+  <text x="420" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">OOO</text>
+  <text x="420" y="258" text-anchor="middle" font-size="9" fill="#586e75">Return date</text>
+
+  <!-- Unsubscribe -->
+  <rect x="490" y="220" width="140" height="50" rx="6" fill="#ffc9c9" stroke="#dc322f" stroke-width="2"/>
+  <text x="560" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">UNSUBSCRIBE</text>
+  <text x="560" y="258" text-anchor="middle" font-size="9" fill="#586e75">Wants removal</text>
+
+  <!-- Referral -->
+  <rect x="650" y="220" width="120" height="50" rx="6" fill="#d0bfff" stroke="#d33682" stroke-width="2"/>
+  <text x="710" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#002b36">REFERRAL</text>
+  <text x="710" y="258" text-anchor="middle" font-size="9" fill="#586e75">New contact</text>
+
+  <!-- Actions -->
+  <line x1="105" y1="270" x2="105" y2="310" stroke="#859900" stroke-width="1.5" marker-end="url(#ra)"/>
+  <line x1="280" y1="270" x2="280" y2="310" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ra)"/>
+  <line x1="420" y1="270" x2="420" y2="310" stroke="#b58900" stroke-width="1.5" marker-end="url(#ra)"/>
+  <line x1="560" y1="270" x2="560" y2="310" stroke="#dc322f" stroke-width="1.5" marker-end="url(#ra)"/>
+  <line x1="710" y1="270" x2="710" y2="310" stroke="#d33682" stroke-width="1.5" marker-end="url(#ra)"/>
+
+  <!-- Interested actions -->
+  <rect x="20" y="310" width="170" height="80" rx="5" fill="#b2f2bb" fill-opacity="0.3" stroke="#859900" stroke-width="1"/>
+  <text x="105" y="330" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Actions:</text>
+  <text x="105" y="346" text-anchor="middle" font-size="9" fill="#586e75">Slack #hot-leads alert</text>
+  <text x="105" y="360" text-anchor="middle" font-size="9" fill="#586e75">SMS via Twilio</text>
+  <text x="105" y="374" text-anchor="middle" font-size="9" fill="#586e75">Send booking link</text>
+
+  <!-- Objection actions -->
+  <rect x="210" y="310" width="145" height="80" rx="5" fill="#a5d8ff" fill-opacity="0.3" stroke="#268bd2" stroke-width="1"/>
+  <text x="282" y="330" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Actions:</text>
+  <text x="282" y="346" text-anchor="middle" font-size="9" fill="#586e75">Slack #objections</text>
+  <text x="282" y="360" text-anchor="middle" font-size="9" fill="#586e75">Human review</text>
+  <text x="282" y="374" text-anchor="middle" font-size="9" fill="#586e75">Manual response</text>
+
+  <!-- OOO actions -->
+  <rect x="365" y="310" width="120" height="80" rx="5" fill="#fff3bf" fill-opacity="0.3" stroke="#b58900" stroke-width="1"/>
+  <text x="425" y="330" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Actions:</text>
+  <text x="425" y="346" text-anchor="middle" font-size="9" fill="#586e75">Pause sequence</text>
+  <text x="425" y="360" text-anchor="middle" font-size="9" fill="#586e75">Extract return date</text>
+  <text x="425" y="374" text-anchor="middle" font-size="9" fill="#586e75">Auto-resume +1d</text>
+
+  <!-- Unsub actions -->
+  <rect x="495" y="310" width="140" height="80" rx="5" fill="#ffc9c9" fill-opacity="0.3" stroke="#dc322f" stroke-width="1"/>
+  <text x="565" y="330" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Actions:</text>
+  <text x="565" y="346" text-anchor="middle" font-size="9" fill="#586e75">Remove from all</text>
+  <text x="565" y="360" text-anchor="middle" font-size="9" fill="#586e75">Global suppress</text>
+  <text x="565" y="374" text-anchor="middle" font-size="9" fill="#586e75">Honor immediately</text>
+
+  <!-- Referral actions -->
+  <rect x="645" y="310" width="135" height="80" rx="5" fill="#d0bfff" fill-opacity="0.3" stroke="#d33682" stroke-width="1"/>
+  <text x="712" y="330" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Actions:</text>
+  <text x="712" y="346" text-anchor="middle" font-size="9" fill="#586e75">Create new lead</text>
+  <text x="712" y="360" text-anchor="middle" font-size="9" fill="#586e75">Add to campaign</text>
+  <text x="712" y="374" text-anchor="middle" font-size="9" fill="#586e75">Thank referrer</text>
+
+  <!-- Speed metric -->
+  <rect x="200" y="420" width="400" height="35" rx="6" fill="#b2f2bb" stroke="#859900" stroke-width="1.5"/>
+  <text x="400" y="443" text-anchor="middle" font-size="12" font-weight="bold" fill="#002b36">Respond to INTERESTED within 5 minutes for max conversion</text>
+</svg>

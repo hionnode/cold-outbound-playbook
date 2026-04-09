@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="monospace">
+  <defs>
+    <marker id="ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#586e75"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="450" fill="#fdf6e3" rx="8"/>
+  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#002b36">Email Infrastructure Setup</text>
+
+  <!-- Domains -->
+  <rect x="30" y="60" width="220" height="120" rx="6" fill="#ffd8a8" stroke="#cb4b16" stroke-width="2"/>
+  <text x="140" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">10-15 .com Domains</text>
+  <text x="140" y="100" text-anchor="middle" font-size="10" fill="#073642">getacme.com, tryacme.com</text>
+  <text x="140" y="115" text-anchor="middle" font-size="10" fill="#073642">acmehq.com, useacme.com</text>
+  <text x="140" y="135" text-anchor="middle" font-size="10" fill="#cb4b16">$10-15/month total</text>
+  <text x="140" y="170" text-anchor="middle" font-size="10" fill="#586e75">Forward all to primary domain</text>
+
+  <line x1="250" y1="120" x2="290" y2="120" stroke="#586e75" stroke-width="2" marker-end="url(#ea)"/>
+
+  <!-- Inboxes -->
+  <rect x="290" y="60" width="220" height="120" rx="6" fill="#a5d8ff" stroke="#268bd2" stroke-width="2"/>
+  <text x="400" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">2-3 Inboxes / Domain</text>
+  <text x="400" y="100" text-anchor="middle" font-size="10" fill="#073642">Google Workspace $7/user</text>
+  <text x="400" y="115" text-anchor="middle" font-size="10" fill="#073642">Microsoft 365 $6/user</text>
+  <text x="400" y="135" text-anchor="middle" font-size="10" fill="#268bd2">30 total inboxes</text>
+  <text x="400" y="170" text-anchor="middle" font-size="10" fill="#586e75">Mix providers for deliverability</text>
+
+  <line x1="510" y1="120" x2="550" y2="120" stroke="#586e75" stroke-width="2" marker-end="url(#ea)"/>
+
+  <!-- Auth -->
+  <rect x="550" y="60" width="220" height="120" rx="6" fill="#b2f2bb" stroke="#859900" stroke-width="2"/>
+  <text x="660" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#002b36">DNS Authentication</text>
+  <text x="660" y="100" text-anchor="middle" font-size="10" fill="#073642">SPF: v=spf1 include:...</text>
+  <text x="660" y="115" text-anchor="middle" font-size="10" fill="#073642">DKIM: 2048-bit keys</text>
+  <text x="660" y="130" text-anchor="middle" font-size="10" fill="#073642">DMARC: p=none (start)</text>
+  <text x="660" y="150" text-anchor="middle" font-size="10" fill="#859900">Custom tracking domain</text>
+  <text x="660" y="170" text-anchor="middle" font-size="10" fill="#dc322f">Disable open tracking</text>
+
+  <!-- Warmup schedule -->
+  <rect x="30" y="210" width="740" height="100" rx="6" fill="#eee8d5" fill-opacity="0.6" stroke="#93a1a1" stroke-width="1"/>
+  <text x="50" y="235" font-size="13" font-weight="bold" fill="#002b36">Warmup Schedule (4-6 weeks minimum)</text>
+
+  <rect x="50" y="250" width="120" height="45" rx="4" fill="#ffc9c9" stroke="#dc322f" stroke-width="1"/>
+  <text x="110" y="268" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Days 1-7</text>
+  <text x="110" y="283" text-anchor="middle" font-size="9" fill="#586e75">3-10 emails/day</text>
+
+  <rect x="190" y="250" width="120" height="45" rx="4" fill="#ffd8a8" stroke="#cb4b16" stroke-width="1"/>
+  <text x="250" y="268" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Days 8-14</text>
+  <text x="250" y="283" text-anchor="middle" font-size="9" fill="#586e75">10-20 emails/day</text>
+
+  <rect x="330" y="250" width="140" height="45" rx="4" fill="#fff3bf" stroke="#b58900" stroke-width="1"/>
+  <text x="400" y="268" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Days 15-21</text>
+  <text x="400" y="283" text-anchor="middle" font-size="9" fill="#586e75">15 warm + 15 cold</text>
+
+  <rect x="490" y="250" width="130" height="45" rx="4" fill="#c3fae8" stroke="#2aa198" stroke-width="1"/>
+  <text x="555" y="268" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Days 22-28</text>
+  <text x="555" y="283" text-anchor="middle" font-size="9" fill="#586e75">20 warm + 20 cold</text>
+
+  <rect x="640" y="250" width="115" height="45" rx="4" fill="#b2f2bb" stroke="#859900" stroke-width="1"/>
+  <text x="697" y="268" text-anchor="middle" font-size="10" font-weight="bold" fill="#002b36">Day 29+</text>
+  <text x="697" y="283" text-anchor="middle" font-size="9" fill="#586e75">25 warm + 25 cold</text>
+
+  <!-- Volume calc -->
+  <rect x="30" y="330" width="360" height="100" rx="6" fill="#d0bfff" fill-opacity="0.3" stroke="#6c71c4" stroke-width="1"/>
+  <text x="50" y="355" font-size="13" font-weight="bold" fill="#002b36">Volume Calculation</text>
+  <text x="50" y="375" font-size="11" fill="#586e75">10 domains x 3 inboxes x 25 cold/inbox</text>
+  <text x="50" y="393" font-size="12" font-weight="bold" fill="#268bd2">= 750/day = ~16,500/month</text>
+  <text x="50" y="415" font-size="10" fill="#586e75">Never exceed 50 cold emails per inbox per day</text>
+
+  <!-- Cost -->
+  <rect x="410" y="330" width="360" height="100" rx="6" fill="#c3fae8" fill-opacity="0.3" stroke="#2aa198" stroke-width="1"/>
+  <text x="430" y="355" font-size="13" font-weight="bold" fill="#002b36">Monthly Infrastructure Cost</text>
+  <text x="430" y="375" font-size="10" fill="#586e75">Domains (10): $10 | Google (15): $105</text>
+  <text x="430" y="393" font-size="10" fill="#586e75">Microsoft (15): $90 | Instantly: $97</text>
+  <text x="430" y="415" font-size="12" font-weight="bold" fill="#2aa198">Total: ~$302/month</text>
+</svg>
