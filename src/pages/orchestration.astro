@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import Callout from '../components/Callout.astro';
+import PricingTier from '../components/PricingTier.astro';
+import MetricRow from '../components/MetricRow.astro';
+import Diagram from '../components/Diagram.astro';
+import FurtherReading from '../components/FurtherReading.astro';
+---
+
+<BaseLayout title="Orchestration & Costs">
+  <div class="container">
+    <header class="page-hero">
+      <h1>Orchestration & Costs</h1>
+      <p class="hero-lead">
+        n8n is the orchestration layer that ties every tool together. This page covers why it wins, what the full system costs at three budget tiers, and the metrics that determine success.
+      </p>
+    </header>
+
+    <section class="section">
+      <h2>n8n Is the Clear Winner</h2>
+      <p>
+        Orchestration is the connective tissue of your outbound system. Every workflow -- from lead enrichment to reply routing to pre-call briefings -- runs through your automation platform. The choice here has massive cost implications at scale.
+      </p>
+
+      <ComparisonTable
+        title="Automation Platform Comparison"
+        columns={["Platform", "Self-Hosted", "Cloud Price", "Workflow Limit", "Pricing Model", "Verdict"]}
+        highlightColumn="Platform"
+        rows={[
+          { Platform: "n8n", "Self-Hosted": "Yes (free)", "Cloud Price": "$0-50/mo", "Workflow Limit": "Unlimited", "Pricing Model": "Execution-based", Verdict: "Best for outbound" },
+          { Platform: "Make", "Self-Hosted": "No", "Cloud Price": "$16-29/mo", "Workflow Limit": "Limited by plan", "Pricing Model": "Operations-based", Verdict: "Good visual builder" },
+          { Platform: "Zapier", "Self-Hosted": "No", "Cloud Price": "$299+/mo", "Workflow Limit": "Limited by plan", "Pricing Model": "Per-task (expensive)", Verdict: "Avoid for outbound" },
+        ]}
+      />
+    </section>
+
+    <section class="section">
+      <h2>Why n8n</h2>
+      <Callout type="tip" title="n8n Advantages for Outbound">
+        <p>
+          <strong>Unlimited workflows, self-hosted for free.</strong> Deploy on a $5-20/month VPS and run as many workflows as the server can handle. No per-workflow or per-execution charges.
+        </p>
+        <p>
+          <strong>Custom code nodes.</strong> Write JavaScript or Python directly inside workflows. This is critical for AI personalization, data transformation, and edge cases that visual-only tools cannot handle.
+        </p>
+        <p>
+          <strong>1,000+ integrations.</strong> Native nodes for Apollo, Clay, Slack, Google Sheets, HubSpot, Pipedrive, OpenAI, Anthropic, Gmail, and nearly every tool in the outbound stack.
+        </p>
+        <p>
+          <strong>Self-hosted on a $5-20 VPS.</strong> A Hetzner or DigitalOcean droplet with 2-4GB RAM handles most agency workloads. Compare this to $50-800/month for n8n Cloud or $299+/month for Zapier at scale.
+        </p>
+      </Callout>
+    </section>
+
+    <section class="section">
+      <h2>Total Monthly Cost</h2>
+      <p>Three tiers depending on volume and tool choices. All prices are monthly.</p>
+
+      <div class="pricing-grid">
+        <PricingTier
+          name="Budget"
+          price="$332-344/mo"
+          capacity="~16,500 emails/month"
+          accent="var(--cyan)"
+          items={[
+            { tool: "Apollo.io", cost: "$49" },
+            { tool: "MillionVerifier", cost: "$30" },
+            { tool: "Domains (3x)", cost: "$11" },
+            { tool: "Inboxes (15x)", cost: "$195" },
+            { tool: "Smartlead", cost: "$37" },
+            { tool: "GPT-4o mini API", cost: "$5-10" },
+            { tool: "CRM (HubSpot Free)", cost: "$0" },
+            { tool: "Booking (Cal.com)", cost: "$0" },
+            { tool: "n8n (self-hosted)", cost: "$5-10" },
+          ]}
+        />
+        <PricingTier
+          name="Mid"
+          price="$630-645/mo"
+          capacity="~25,000 emails/month"
+          accent="var(--blue)"
+          items={[
+            { tool: "Clay + Apollo", cost: "$198" },
+            { tool: "Domains (5x)", cost: "$16" },
+            { tool: "Inboxes (20x)", cost: "$280" },
+            { tool: "Instantly Growth", cost: "$97" },
+            { tool: "Claude API", cost: "$15-30" },
+            { tool: "Pipedrive", cost: "$14" },
+            { tool: "n8n (self-hosted)", cost: "$10" },
+          ]}
+        />
+        <PricingTier
+          name="Premium"
+          price="$1,000-1,800/mo"
+          capacity="50,000+ emails/month"
+          accent="var(--violet)"
+          items={[
+            { tool: "Clay Growth", cost: "$495" },
+            { tool: "Instantly Hypergrowth", cost: "$358" },
+            { tool: "GlockApps", cost: "$59" },
+            { tool: "Close CRM", cost: "$29" },
+            { tool: "Additional tools", cost: "$59-859" },
+          ]}
+        />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Implementation Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-week">Week 1</span>
+          <span class="timeline-desc">Purchase domains, configure SPF/DKIM/DMARC, set up Google Workspace or Outlook inboxes, deploy n8n + CRM + Cal.com on VPS, begin inbox warmup</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-week">Week 2</span>
+          <span class="timeline-desc">Build n8n workflows: lead sourcing pipeline, email verification, AI personalization chain, reply classification webhook</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-week">Weeks 2-4</span>
+          <span class="timeline-desc">Warmup continues (14-21 days minimum). Finalize ICP definition, write email sequences, configure A/B test variants, build CRM dashboards and reports</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-week">Week 4</span>
+          <span class="timeline-desc">Launch first campaign: 50-100 test sends. Validate deliverability with GlockApps, confirm reply routing works end-to-end, test booking flow</span>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-week">Week 5+</span>
+          <span class="timeline-desc">Scale to full volume. Monitor metrics daily. Optimize sequences weekly. Rotate underperforming domains. Document everything for repeatable client deployment</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Key Metrics</h2>
+      <p>These seven metrics tell you whether your system is healthy. Monitor from day one and set up automated alerts in n8n for red flag thresholds.</p>
+
+      <div class="metrics-grid">
+        <MetricRow label="Bounce rate" target="<2%" redFlag=">3% -- pause and audit list data" />
+        <MetricRow label="Spam complaint rate" target="<0.1%" redFlag=">0.3% -- immediate action required" />
+        <MetricRow label="Open rate" target="40-60%" redFlag="<30% -- emails likely hitting spam" />
+        <MetricRow label="Reply rate" target="3-8%" redFlag="<2% -- targeting or copy problem" />
+        <MetricRow label="Positive reply rate" target="1-3%" redFlag="<0.5% -- review offer and ICP fit" />
+        <MetricRow label="Meetings booked/mo" target="10-30" redFlag="<5 -- review full funnel" />
+        <MetricRow label="Cost per meeting" target="$20-50" redFlag=">$100 -- optimize or reconsider" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>System Architecture</h2>
+      <p>The complete orchestration diagram showing how n8n connects all six layers, from lead sourcing through to booked meetings and CRM updates.</p>
+
+      <Diagram
+        src="/diagrams/system-architecture.svg"
+        alt="Full system architecture showing n8n orchestrating lead sourcing, email infrastructure, AI personalization, sequencing, reply routing, and calendar booking"
+        caption="n8n sits at the center, orchestrating data flow between every layer of the outbound stack"
+      />
+    </section>
+
+    <FurtherReading items={[
+      {
+        title: "Automated Cold Email System Using Self-Hosted n8n",
+        url: "https://www.qautomata.com/automated-cold-email-system-using-self-hosted-n8n/",
+        source: "QAutomata",
+        summary: "Real-world case study of replacing SaaS tools with self-hosted n8n, saving $1K+/year. Covers the full architecture: Google Sheets leads, SMTP, AI templates, reply classification with Slack alerts."
+      },
+      {
+        title: "n8n vs Make vs Zapier: Which Automation Tool to Choose?",
+        url: "https://www.digidop.com/blog/n8n-vs-make-vs-zapier",
+        source: "Digidop",
+        summary: "Thorough three-way comparison on pricing, self-hosting, and execution limits. Key takeaway: n8n is the only platform with true self-hosting and unlimited executions for $5-15/month server cost."
+      },
+      {
+        title: "n8n vs Zapier vs Make: The Definitive Comparison",
+        url: "https://cipherprojects.com/blog/posts/n8n-vs-zapier-vs-make-automation-comparison/",
+        source: "Cipher Projects",
+        summary: "Goes deep on execution vs. task-based pricing and hidden operational overhead of n8n at scale (up to $300K with engineering time). The important counterbalance to the 'n8n is free' narrative."
+      },
+      {
+        title: "How to Build Cold Email Automation Using n8n (Free Template)",
+        url: "https://rajeevdaz.com/cold-email-automation-using-n8n/",
+        source: "Rajeev Daz",
+        summary: "Practitioner tutorial with free downloadable n8n template: lead ingestion, email verification, personalized sending, scheduled follow-ups, and bounce handling. Ideal starting point."
+      },
+      {
+        title: "Hidden Costs of Cold Email Platforms in 2026",
+        url: "https://prospeo.io/s/hidden-costs-of-cold-email-platforms",
+        source: "Prospeo",
+        summary: "Your sequencing tool is only 10-25% of real outbound cost. Google Workspace inboxes, warm-up, verification, and burned domains make up 75-90%. Essential for honest budgeting."
+      }
+    ]} />
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--base2);
+  }
+
+  .page-hero h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-lead {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    max-width: var(--content-width);
+  }
+
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .section p {
+    max-width: var(--content-width);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .timeline {
+    max-width: var(--content-width);
+    margin-top: 1rem;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--base2);
+    align-items: baseline;
+  }
+
+  .timeline-week {
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 0.85rem;
+    min-width: 6rem;
+    flex-shrink: 0;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .metrics-grid {
+    max-width: var(--content-width);
+    margin-top: 1rem;
+  }
+</style>
