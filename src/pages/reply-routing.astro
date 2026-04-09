@@ -1,0 +1,217 @@
+---
+import LayerLayout from '../layouts/LayerLayout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import Callout from '../components/Callout.astro';
+import FlowStep from '../components/FlowStep.astro';
+import Diagram from '../components/Diagram.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import FurtherReading from '../components/FurtherReading.astro';
+---
+
+<LayerLayout
+  layerNumber={5}
+  title="Reply Routing & AI Categorization"
+  subtitle="Speed-to-lead determines conversion. Responding within 5 minutes produces 8x more conversions than responding within an hour. Every reply needs instant categorization and routing to the right handler."
+>
+  <section class="section">
+    <h2>Reply Categories</h2>
+    <p>
+      Every inbound reply falls into one of six categories. Each requires a different response path, different urgency level, and different handler. Misrouting an interested reply costs a meeting. Engaging with an unsubscribe request costs your domain.
+    </p>
+
+    <ComparisonTable
+      title="The 6 Reply Categories"
+      columns={["Category", "% of Replies", "Urgency", "Action Required", "Example"]}
+      rows={[
+        { "0": "Interested", "1": "15-25%", "2": "Immediate", "3": "Slack alert + SMS + booking link within 5 min", "4": "\"Sure, let's chat. What does next week look like?\"" },
+        { "0": "Objection", "1": "10-20%", "2": "High", "3": "Human review. Craft thoughtful response.", "4": "\"We already have a DevOps team internally.\"" },
+        { "0": "Not Interested", "1": "30-40%", "2": "Low", "3": "Suppress from active campaigns. Re-engage in 6 months.", "4": "\"Not interested, thanks.\"" },
+        { "0": "Out of Office", "1": "10-20%", "2": "Medium", "3": "Pause sequence, reschedule for return date.", "4": "\"I'm OOO until March 15. Contact Jane in my absence.\"" },
+        { "0": "Unsubscribe", "1": "5-10%", "2": "Immediate", "3": "Suppress permanently. Legal requirement.", "4": "\"Remove me from your list.\"" },
+        { "0": "Referral", "1": "3-5%", "2": "High", "3": "Create new lead. Start fresh campaign.", "4": "\"I'm not the right person — talk to our VP Eng, Sarah.\"" },
+      ]}
+    />
+
+    <Callout type="info">
+      <p>AI classification accuracy ranges from <strong>90-97% on clean, direct replies</strong>. Accuracy drops significantly on sarcasm, ambiguous responses, and multi-intent replies (e.g., "Interesting, but we just signed with another vendor"). Build in a human review step for low-confidence classifications.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Built-in vs. Custom Classification</h2>
+    <p>
+      You can rely on your sending platform's built-in AI, or build a custom classifier with n8n and OpenAI/Claude for more control and lower cost at scale.
+    </p>
+
+    <ComparisonTable
+      title="Reply Classification Options"
+      columns={["Solution", "Monthly Cost", "Accuracy", "Customizable", "Best For"]}
+      rows={[
+        { "0": "Instantly (built-in)", "1": "$80-100 (plan dependent)", "2": "85-95%", "3": "Limited — preset categories", "4": "Teams already on Instantly who want zero setup" },
+        { "0": "Smartlead (Pro plan)", "1": "$94/mo", "2": "90-97%", "3": "Moderate — some custom labels", "4": "High-volume senders needing sub-sequence routing" },
+        { "0": "n8n + OpenAI", "1": "$10-25/mo", "2": "85-95%", "3": "Fully customizable", "4": "Self-hosted teams wanting full control" },
+        { "0": "Zapier + OpenAI", "1": "$20-50/mo", "2": "85-95%", "3": "Fully customizable", "4": "Non-technical teams, visual builder" },
+        { "0": "Make + OpenAI", "1": "$15-30/mo", "2": "85-95%", "3": "Fully customizable", "4": "Budget alternative to Zapier" },
+      ]}
+      highlightColumn="Monthly Cost"
+    />
+
+    <Callout type="tip">
+      <p>If you are already self-hosting n8n (and you should be), the <strong>n8n + OpenAI</strong> path gives you the best economics and full control. GPT-4o-mini handles classification at $0.0001 per reply — effectively free at any realistic volume.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <h2>Routing Architecture</h2>
+    <p>
+      The routing system is a webhook-triggered workflow that classifies each reply and sends it down the correct path. Every category maps to a specific automated action.
+    </p>
+
+    <div class="flow-container">
+      <FlowStep
+        number={1}
+        title="Reply Webhook"
+        description="Sending platform (Instantly/Smartlead) fires a webhook when a reply is received. Payload includes the reply text, lead data, and sequence context."
+        color="var(--blue)"
+      />
+      <FlowStep
+        number={2}
+        title="AI Categorize"
+        description="n8n sends reply text to GPT-4o-mini or Claude Haiku with a classification prompt. Returns category + confidence score."
+        color="var(--cyan)"
+      />
+      <FlowStep
+        number={3}
+        title="INTERESTED — Instant alert + booking"
+        description="Slack notification to sales channel + SMS to account owner + auto-reply with Cal.com booking link. Target: under 5 minutes from reply to response."
+        color="var(--green)"
+      />
+      <FlowStep
+        number={4}
+        title="OBJECTION — Human review queue"
+        description="Routed to a dedicated Slack channel or CRM task. Human crafts a thoughtful response addressing the specific objection. AI drafts a suggested reply."
+        color="var(--yellow)"
+      />
+      <FlowStep
+        number={5}
+        title="OUT OF OFFICE — Pause + reschedule"
+        description="Sequence paused automatically. Return date extracted from OOO message. New send scheduled for return date + 2 days."
+        color="var(--orange)"
+      />
+      <FlowStep
+        number={6}
+        title="UNSUBSCRIBE — Suppress permanently"
+        description="Lead removed from all active campaigns immediately. Added to global suppression list. Legal requirement under CAN-SPAM and GDPR."
+        color="var(--red)"
+      />
+      <FlowStep
+        number={7}
+        title="NOT INTERESTED — 6-month re-engagement"
+        description="Removed from current campaign. Tagged in CRM. Added to a 6-month re-engagement queue with a different angle and offer."
+        color="var(--base1)"
+      />
+      <FlowStep
+        number={8}
+        title="REFERRAL — New campaign"
+        description="Referred contact extracted (name, title, email if provided). New lead created in CRM. Enters a warm referral sequence mentioning the original contact."
+        color="var(--magenta)"
+        isLast={true}
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>OOO Auto-Rescheduling</h2>
+    <p>
+      Out-of-office replies are wasted opportunities if you do not reschedule. The prospect was interested enough to be in your sequence, and now you know exactly when they will be back. Rescheduling is one of the highest-ROI automations in the reply routing layer.
+    </p>
+
+    <ComparisonTable
+      title="OOO Handling by Platform"
+      columns={["Platform", "OOO Detection", "Auto-Reschedule", "Notes"]}
+      rows={[
+        { "0": "Lemlist", "1": "Native", "2": "Yes — built-in", "3": "Best native OOO handling. Extracts return date and auto-reschedules." },
+        { "0": "Smartlead", "1": "AI detection", "2": "Pauses sequence", "3": "Detects OOO, pauses the lead. Manual or API resume." },
+        { "0": "Instantly", "1": "AI detection", "2": "Pauses sequence", "3": "Similar to Smartlead. Use API webhook to trigger n8n reschedule." },
+        { "0": "n8n (custom)", "1": "AI extraction", "2": "Fully automated", "3": "Parse return date with GPT, schedule resume in n8n. Most flexible." },
+      ]}
+    />
+
+    <Callout type="tip">
+      <p>When building custom OOO handling in n8n, extract the return date with a simple GPT prompt: "Extract the return date from this out-of-office reply. Return ISO date or 'unknown'." Schedule the next email for return date + 2 business days.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <Callout type="metric" title="Speed-to-lead: the 5-minute rule">
+      <p>Responding to an interested reply within <strong>5 minutes</strong> dramatically improves conversion compared to responding within an hour. The data is consistent across industries: leads contacted within 5 minutes are 8x more likely to convert. Build your routing to deliver interested replies to a human within 2 minutes — via Slack push notification and SMS — so the response goes out within 5.</p>
+    </Callout>
+  </section>
+
+  <section class="section">
+    <Diagram
+      src="/diagrams/reply-routing.svg"
+      alt="Reply routing architecture diagram showing webhook intake, AI classification, and six routing paths for different reply categories"
+      caption="Reply routing architecture — webhook fires on every reply, AI classifies instantly, and each category flows to its designated handler"
+    />
+  </section>
+
+  <FurtherReading items={[
+    {
+      title: "How to Automate Email Reply Classification Using AI",
+      url: "https://instantly.ai/blog/automate-email-triage-classification-ai/",
+      source: "Instantly",
+      summary: "Step-by-step guide to using AI-powered NLP for automatic reply classification into categories (Interested, OOO, Unsubscribe). Covers autopilot vs. human-in-the-loop modes and multi-client inbox centralization."
+    },
+    {
+      title: "Automate Cold Email Replies with n8n and OpenAI",
+      url: "https://n8n.blog/automate-cold-email-replies-with-n8n-openai/",
+      source: "n8n",
+      summary: "Official n8n tutorial: build a workflow that listens to Gmail, classifies replies via OpenAI (returning structured JSON), creates Pipedrive deals for hot leads, and posts Slack alerts — all without code."
+    },
+    {
+      title: "AI Cold Email Reply Management for Agencies",
+      url: "https://instantly.ai/blog/ai-cold-email-reply-management-for-agencies/",
+      source: "Instantly",
+      summary: "Agency-focused playbook covering AI Reply Agents across multiple client accounts, client-specific routing logic, and automating 70-80% of reply handling including OOO detection and meeting booking."
+    },
+    {
+      title: "Speed to Lead: Response Time Statistics That Drive Conversions",
+      url: "https://www.kixie.com/sales-blog/speed-to-lead-response-time-statistics-that-drive-conversions/",
+      source: "Kixie",
+      summary: "Data showing firms responding within one hour are 7x more likely to qualify a lead, 391% conversion lift from 1-minute response times, and 78% of buyers go with the first responder."
+    },
+    {
+      title: "Cold Email Reply Triage for Agencies",
+      url: "https://instantly.ai/blog/cold-email-reply-triage-explained-agencies/",
+      source: "Instantly",
+      summary: "Operational mechanics of reply triage at scale — establishing clear categories, training AI with labeled data, and integrating classification into a unified inbox to separate signal from noise."
+    },
+    {
+      title: "AI-Powered Email Triage & Auto-Response (n8n Template)",
+      url: "https://n8n.io/workflows/9157-ai-powered-email-triage-and-auto-response-system-with-openai-agents-and-gmail/",
+      source: "n8n Workflows",
+      summary: "Ready-to-import n8n workflow template using OpenAI Agents to read Gmail, classify intent, and auto-respond or escalate. For teams wanting to self-host their own AI triage system."
+    }
+  ]} />
+</LayerLayout>
+
+<style>
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .section p {
+    max-width: var(--content-width);
+    margin-bottom: 1rem;
+  }
+
+  .flow-container {
+    max-width: var(--content-width);
+    margin: 1.5rem 0 2rem;
+  }
+</style>
